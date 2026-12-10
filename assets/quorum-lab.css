@@ -1,0 +1,21 @@
+#quorum-lab{margin:24px 0;padding:clamp(16px,3vw,38px);border:1px solid #424457;background:#11121d;color:#f2eef7;scroll-margin-top:90px}
+#quorum-lab h2{font-size:clamp(1.8rem,4vw,3rem);margin:.2em 0}
+#quorum-lab p{color:#c0c0d1;line-height:1.5}
+.ql-heading{display:flex;justify-content:space-between;align-items:start;gap:1rem;flex-wrap:wrap}
+.ql-presets{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.ql-presets button,.ql-tag{font:inherit;font-size:.8rem;color:#efedf8;border:1px solid #575871;padding:8px 12px;background:#222334}
+.ql-presets button{cursor:pointer}
+.ql-presets button:hover{background:#363750}
+.ql-controls,.ql-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.ql-controls label,.ql-results div{padding:14px;border:1px solid #41435b;background:#191a29}
+.ql-controls output,.ql-controls strong{float:right;color:#fff}
+.ql-controls input{display:block;clear:both;width:100%;margin:12px 0 0;accent-color:#ab9bf9}
+.ql-results dt{font-size:.82rem;color:#cdcadc}
+.ql-results dd{margin:.4rem 0;font-size:1.1rem;font-weight:700}
+.ql-results small{display:block;color:#c0c0d1}
+.ql-bar{display:flex;height:7px;background:#24253a;margin:18px 0 12px;overflow:hidden;border-radius:4px}
+.ql-bar span{flex:0 0 0}
+.ql-bar [data-segment=agree]{background:#8cdeb7}
+.ql-bar [data-segment=disagree]{background:#ff9a9a}
+.ql-bar [data-segment=offline]{background:#aaa5cb}
+.ql-notes{font-size:.86rem;margin-top:18px}

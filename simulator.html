@@ -878,7 +878,7 @@
       .ed-headline { font-size: 28px !important; }
     }
   </style>
-<style>.research-notice{position:relative;z-index:10;text-align:center;padding:8px 12px;background:#21191e;color:#f1cacc;font:11px/1.5 monospace}.hero__line{font-size:clamp(2rem,10vw,10rem)}</style></head>
+<style>.research-notice{position:relative;z-index:10;text-align:center;padding:8px 12px;background:#21191e;color:#f1cacc;font:11px/1.5 monospace}.hero__line{font-size:clamp(2rem,10vw,10rem)}</style><link rel="stylesheet" href="/assets/quorum-lab.css"></head>
 <body>
 
     <!-- TOP-EDGE SCROLL TELEMETRY PROGRESS LINE -->
@@ -964,6 +964,7 @@
             </div>
 
             <div class="control-group-actions">
+                <a class="ql-tag" href="#quorum-lab">Quorum Lab ↓</a>
                 <button type="button" id="btn-inject-fault" class="btn-brutal btn-brutal-red" data-glitch data-glitch-text="[ INJECT BYZANTINE FAULT ]">
                     [ INJECT BYZANTINE FAULT ]
                 </button>
@@ -975,6 +976,33 @@
                 </div>
             </div>
         </div>
+
+        <section id="quorum-lab" aria-labelledby="quorum-lab-title">
+            <div class="ql-heading">
+                <div><h2 id="quorum-lab-title">Quorum Lab</h2><p>Change verifier votes and see how a compute job reaches quorum.</p></div>
+                <span class="ql-tag">Simulator</span>
+            </div>
+            <div class="ql-presets" aria-label="Example scenarios">
+                <button type="button" data-preset="all">Unanimous</button>
+                <button type="button" data-preset="edge">Just enough votes</button>
+                <button type="button" data-preset="outage">Offline blocks quorum</button>
+            </div>
+            <div class="ql-controls">
+                <label>Committee size <output data-result="size">64</output><input type="range" name="size" min="16" max="64" value="64"></label>
+                <label>Agree <strong data-result="agree">64</strong><small>Remaining verifiers</small></label>
+                <label>Disagree <output data-result="disagree">0</output><input type="range" name="disagree" min="0" max="64" value="0"></label>
+                <label>Offline <output data-result="offline">0</output><input type="range" name="offline" min="0" max="64" value="0"></label>
+                <label>Proven faults <output data-result="proven">0</output><input type="range" name="proven" min="0" max="0" value="0"></label>
+            </div>
+            <div class="ql-bar" aria-hidden="true"><span data-segment="agree"></span><span data-segment="disagree"></span><span data-segment="offline"></span></div>
+            <dl class="ql-results" aria-live="polite">
+                <div><dt>Approval quorum</dt><dd data-result="votes"></dd><small data-result="margin"></small></div>
+                <div><dt>Non-agreeing / fault bound</dt><dd data-result="tolerance"></dd><small data-result="guarantee"></small></div>
+                <div><dt>Modeled penalty</dt><dd data-result="penalty"></dd><small>100% of each proven faulty verifier’s stake</small></div>
+                <div><dt>Payout eligibility</dt><dd data-result="payout"></dd><small>Based on the approval threshold</small></div>
+            </dl>
+            <p class="ql-notes">Offline verifiers still count toward committee size. Approval requires ⌈2K/3⌉ votes. The Byzantine fault bound is ⌊(K−1)/3⌋, treating disagreement and outages as worst-case faults for this check. Slashing applies only to disagreements marked as proven faults.</p>
+        </section>
 
         <!-- FULL-SCREEN POINCARÉ DISK SIMULATOR ARENA -->
         <div class="poincare-arena reveal-on-scroll">
@@ -2487,5 +2515,6 @@
 <button data-disconnect type="button" hidden>Disconnect</button>
 <form method="dialog"><button>Close</button></form></dialog>
 <script type="module" src="/assets/arc-wallet.js"></script>
+<script type="module" src="/assets/quorum-lab.mjs"></script>
 </body>
 </html>
