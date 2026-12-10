@@ -1,4 +1,4 @@
-:is(#execution-replay, #compute-dispute) {
+:is(#execution-replay, #compute-dispute, #compute-audit) {
     margin: 24px 0;
     padding: clamp(16px, 3vw, 38px);
     border: 1px solid #424457;
@@ -6,12 +6,12 @@
     color: #f2eef7;
     scroll-margin-top: 90px;
 }
-:is(#execution-replay, #compute-dispute) h2 { font-size: clamp(1.8rem, 4vw, 3rem); }
-:is(#execution-replay, #compute-dispute) p { margin: 14px 0; line-height: 1.5; }
-:is(#execution-replay, #compute-dispute) a { color: #c5b9ff; }
-:is(#execution-replay, #compute-dispute) input[type="range"] { display: block; width: 100%; accent-color: #b7a9fd; }
+:is(#execution-replay, #compute-dispute, #compute-audit) h2 { font-size: clamp(1.8rem, 4vw, 3rem); }
+:is(#execution-replay, #compute-dispute, #compute-audit) p { margin: 14px 0; line-height: 1.5; }
+:is(#execution-replay, #compute-dispute, #compute-audit) a { color: #c5b9ff; }
+:is(#execution-replay, #compute-dispute, #compute-audit) input[type="range"] { display: block; width: 100%; accent-color: #b7a9fd; }
 .execution-events, .execution-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 0; }
-:is(#execution-replay, #compute-dispute) button {
+:is(#execution-replay, #compute-dispute, #compute-audit) button {
     background: #222334;
     border: 1px solid #65627f;
     color: inherit;
@@ -19,9 +19,19 @@
     font: inherit;
     cursor: pointer;
 }
-:is(#execution-replay, #compute-dispute) button[aria-current="step"] { background: #b7a9fd; color: #171329; }
-:is(#execution-replay, #compute-dispute) button:disabled { opacity: .55; cursor: default; }
-:is(#execution-replay, #compute-dispute) button:focus-visible { outline: 2px solid #c5b9ff; outline-offset: 2px; }
-:is(#execution-replay, #compute-dispute) ul { padding-inline-start: 1.4rem; }
-:is(#execution-replay, #compute-dispute) li { margin: .55rem 0; overflow-wrap: anywhere; }
+:is(#execution-replay, #compute-dispute, #compute-audit) button[aria-current="step"] { background: #b7a9fd; color: #171329; }
+:is(#execution-replay, #compute-dispute, #compute-audit) button:disabled { opacity: .55; cursor: default; }
+:is(#execution-replay, #compute-dispute, #compute-audit) button:focus-visible { outline: 2px solid #c5b9ff; outline-offset: 2px; }
+:is(#execution-replay, #compute-dispute, #compute-audit) ul { padding-inline-start: 1.4rem; }
+:is(#execution-replay, #compute-dispute, #compute-audit) li { margin: .55rem 0; overflow-wrap: anywhere; }
 .execution-actions input { display: block; max-width: 100%; }
+
+
+.audit-controls { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px 22px; }
+.audit-controls output { color: #c5b9ff; }
+.audit-controls input[type="checkbox"] { accent-color: #b7a9fd; }
+#compute-audit .audit-grid { display: grid; grid-template-columns: repeat(10,minmax(0,1fr)); gap: 3px; padding: 0; }
+#compute-audit .audit-grid li { display: grid; place-items: center; min-height: 22px; margin: 0; font-size: .75rem; background: #282936; color: #d4d5df; }
+#compute-audit .audit-grid [data-state="checked"] { background: #1e483f; color: #baf2db; }
+#compute-audit .audit-grid [data-state="mismatch"] { background: #692b40; color: #ffd4df; }
+@media (max-width: 560px) { .audit-controls { grid-template-columns: 1fr; } }

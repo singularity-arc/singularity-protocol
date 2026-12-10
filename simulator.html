@@ -968,6 +968,7 @@
                 <a class="ql-tag" href="#redundant-compute">Redundant Compute ↓</a>
                 <a class="ql-tag" href="#execution-replay">Execution Replay ↓</a>
                 <a class="ql-tag" href="#compute-dispute">Compute Dispute Arena ↓</a>
+                <a class="ql-tag" href="#compute-audit">Compute Audit Lab ↓</a>
                 <a class="ql-tag" href="#checkpoint-recovery">Checkpoint Recovery ↓</a>
                 <button type="button" id="btn-inject-fault" class="btn-brutal btn-brutal-red" data-glitch data-glitch-text="[ INJECT BYZANTINE FAULT ]">
                     [ INJECT BYZANTINE FAULT ]
@@ -1074,6 +1075,28 @@
                 <div class="execution-actions"><button type="button" disabled>Replay disputed segment</button></div>
             </div>
             <p class="ql-notes">This lab uses a seeded integer job with faults injected at the final checkpoint. The replay tests the result against the same deterministic calculation in a separate browser worker. Payouts are modeled in USD.</p>
+        </section>
+
+        <section id="compute-audit" aria-labelledby="compute-audit-title">
+            <div class="ql-heading">
+                <div><h2 id="compute-audit-title">Compute Audit Lab</h2><p>Sample 100 deterministic job chunks to test how often verification catches an incorrect output.</p></div>
+                <span class="ql-tag">Simulator</span>
+            </div>
+            <form class="audit-controls">
+                <label>Injected faults <output data-audit="faults">5</output><input type="range" name="faults" min="0" max="100" value="5"></label>
+                <label>Chunks to recheck <output data-audit="sample">10</output><input type="range" name="sample" min="0" max="100" value="10"></label>
+                <label><input type="checkbox" name="escalate" checked> Replay all remaining chunks after a mismatch</label>
+                <div><button type="submit">Run audit</button></div>
+            </form>
+            <dl class="ql-results">
+                <div><dt>Chance of at least one detection</dt><dd data-audit="detect">—</dd></div>
+                <div><dt>Chance sample misses every fault</dt><dd data-audit="miss">—</dd></div>
+                <div><dt>Sample / full replay cost</dt><dd data-audit="cost">—</dd></div>
+                <div><dt>Audit cost this run</dt><dd data-audit="spent">—</dd></div>
+            </dl>
+            <p role="status">Run the audit to see the verification and payout decision.</p>
+            <ul class="audit-grid" aria-label="Chunk verification results"></ul>
+            <p class="ql-notes">Green marks a checked chunk. Red marks a verified mismatch. Gray marks an unchecked chunk. Sampling is uniform without replacement. Verification cost is modeled at $0.02 per chunk.</p>
         </section>
 
         <section id="checkpoint-recovery" aria-labelledby="checkpoint-recovery-title">
@@ -2618,5 +2641,6 @@
 <script type="module" src="/assets/quorum-lab.mjs"></script>
 <script type="module" src="/assets/redundant-compute.mjs"></script>
 <script type="module" src="/assets/checkpoint-recovery.mjs"></script>
+<script type="module" src="/assets/compute-audit.mjs"></script>
 </body>
 </html>
