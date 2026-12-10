@@ -1108,6 +1108,9 @@
                 <label for="recovery-failure">Worker fails after step <output for="recovery-failure" data-recovery="failure">73</output>
                     <input id="recovery-failure" type="range" min="0" max="99" value="73">
                 </label>
+                <label for="recovery-interval">Checkpoint interval <output for="recovery-interval" data-recovery="interval">20</output> steps
+                    <input id="recovery-interval" type="range" min="5" max="50" step="5" value="20">
+                </label>
                 <label><input type="checkbox"> Inject a mismatch in the latest checkpoint</label>
             </div>
             <div class="recovery-track" aria-hidden="true"></div>
@@ -1124,7 +1127,8 @@
                 </tbody>
             </table></div>
             <p data-recovery="saved"></p>
-            <p class="ql-notes">This model saves a checkpoint every 20 steps. A mismatch invalidates the latest checkpoint. Each replacement step costs $0.02 and takes 0.1 s. The comparison starts at failure and excludes checkpoint and transfer overhead.</p>
+            <p data-recovery="overhead"></p>
+            <p class="ql-notes">A mismatch invalidates the latest checkpoint. Each compute step costs $0.02 and takes 0.1 s. The table starts at failure. The net comparison also counts each pre-failure save at $0.04 and 0.25 s, against a run with no checkpoints. Transfer time is excluded.</p>
         </section>
 
         <!-- FULL-SCREEN POINCARÉ DISK SIMULATOR ARENA -->
