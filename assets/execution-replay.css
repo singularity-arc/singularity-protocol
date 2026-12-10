@@ -1,4 +1,4 @@
-#execution-replay {
+:is(#execution-replay, #compute-dispute) {
     margin: 24px 0;
     padding: clamp(16px, 3vw, 38px);
     border: 1px solid #424457;
@@ -6,12 +6,12 @@
     color: #f2eef7;
     scroll-margin-top: 90px;
 }
-#execution-replay h2 { font-size: clamp(1.8rem, 4vw, 3rem); }
-#execution-replay p { margin: 14px 0; line-height: 1.5; }
-#execution-replay a { color: #c5b9ff; }
-#execution-replay input[type="range"] { display: block; width: 100%; accent-color: #b7a9fd; }
+:is(#execution-replay, #compute-dispute) h2 { font-size: clamp(1.8rem, 4vw, 3rem); }
+:is(#execution-replay, #compute-dispute) p { margin: 14px 0; line-height: 1.5; }
+:is(#execution-replay, #compute-dispute) a { color: #c5b9ff; }
+:is(#execution-replay, #compute-dispute) input[type="range"] { display: block; width: 100%; accent-color: #b7a9fd; }
 .execution-events, .execution-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 0; }
-#execution-replay button {
+:is(#execution-replay, #compute-dispute) button {
     background: #222334;
     border: 1px solid #65627f;
     color: inherit;
@@ -19,9 +19,9 @@
     font: inherit;
     cursor: pointer;
 }
-#execution-replay button[aria-current="step"] { background: #b7a9fd; color: #171329; }
-#execution-replay button:disabled { opacity: .55; cursor: default; }
-#execution-replay button:focus-visible { outline: 2px solid #c5b9ff; outline-offset: 2px; }
-#execution-replay ul { padding-inline-start: 1.4rem; }
-#execution-replay li { margin: .55rem 0; overflow-wrap: anywhere; }
+:is(#execution-replay, #compute-dispute) button[aria-current="step"] { background: #b7a9fd; color: #171329; }
+:is(#execution-replay, #compute-dispute) button:disabled { opacity: .55; cursor: default; }
+:is(#execution-replay, #compute-dispute) button:focus-visible { outline: 2px solid #c5b9ff; outline-offset: 2px; }
+:is(#execution-replay, #compute-dispute) ul { padding-inline-start: 1.4rem; }
+:is(#execution-replay, #compute-dispute) li { margin: .55rem 0; overflow-wrap: anywhere; }
 .execution-actions input { display: block; max-width: 100%; }

@@ -967,6 +967,7 @@
                 <a class="ql-tag" href="#quorum-lab">Quorum Lab ↓</a>
                 <a class="ql-tag" href="#redundant-compute">Redundant Compute ↓</a>
                 <a class="ql-tag" href="#execution-replay">Execution Replay ↓</a>
+                <a class="ql-tag" href="#compute-dispute">Compute Dispute Arena ↓</a>
                 <a class="ql-tag" href="#checkpoint-recovery">Checkpoint Recovery ↓</a>
                 <button type="button" id="btn-inject-fault" class="btn-brutal btn-brutal-red" data-glitch data-glitch-text="[ INJECT BYZANTINE FAULT ]">
                     [ INJECT BYZANTINE FAULT ]
@@ -1056,6 +1057,23 @@
                 <button type="button" data-replay-export disabled>Download receipt</button>
                 <label>Open receipt <input type="file" accept=".json,application/json" data-replay-import></label>
             </div>
+        </section>
+
+        <section id="compute-dispute" aria-labelledby="compute-dispute-title">
+            <div class="ql-heading">
+                <div><h2 id="compute-dispute-title">Compute Dispute Arena</h2><p>Find the first checkpoint where two worker outputs disagree, then replay from the previous matching checkpoint.</p></div>
+                <span class="ql-tag">Simulator</span>
+            </div>
+            <p>Choose a disagreement scenario in <a href="#redundant-compute">Redundant Compute</a> and run the job to load evidence here.</p>
+            <p role="status"></p>
+            <div data-dispute-evidence hidden>
+                <div class="rc-table" tabindex="0" aria-label="Disputed outputs and modeled payouts"><table>
+                    <thead><tr><th scope="col">Worker</th><th scope="col">Original output</th><th scope="col">Initial payout</th><th scope="col">Reviewed payout</th></tr></thead>
+                    <tbody></tbody>
+                </table></div>
+                <div class="execution-actions"><button type="button" disabled>Replay disputed segment</button></div>
+            </div>
+            <p class="ql-notes">This lab uses a seeded integer job with faults injected at the final checkpoint. The replay tests the result against the same deterministic calculation in a separate browser worker. Payouts are modeled in USD.</p>
         </section>
 
         <section id="checkpoint-recovery" aria-labelledby="checkpoint-recovery-title">
