@@ -997,7 +997,7 @@ class PoincareHyperbolicSimulator {
       ctx.font = '8.5px "JetBrains Mono", monospace';
       ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
       ctx.fillText(`TIER: ${hn.tierName}`, tx + 8, ty + 28);
-      ctx.fillText(`STAKE: ${hn.stake.toLocaleString()} $33RD`, tx + 8, ty + 41);
+      ctx.fillText(`STAKE: ${hn.stake.toLocaleString()} ARC units`, tx + 8, ty + 41);
       ctx.fillText(`INVARIANT: Δε = ${hn.state === 'honest' ? '0.00 INT8' : `+${hn.drift} FP16`}`, tx + 8, ty + 54);
 
       const statusColor = hn.state === 'honest' ? '#00E676' : '#FF2424';

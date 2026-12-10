@@ -1033,7 +1033,7 @@
                         </tr>
                         <tr>
                             <td>Collateral Stake</td>
-                            <td id="insp-stake">500,000 $33RD</td>
+                            <td id="insp-stake">500,000 ARC units</td>
                         </tr>
                         <tr>
                             <td>Invariant Drift</td>
@@ -2281,7 +2281,7 @@
             inspName.textContent = `${node.name} (ID: ${node.id})`;
             inspTier.textContent = node.tierName;
             inspTee.textContent = node.teeName;
-            inspStake.textContent = `${node.stake.toLocaleString()} $33RD`;
+            inspStake.textContent = `${node.stake.toLocaleString()} ARC units`;
 
             if (node.state === 'honest') {
                 inspDrift.textContent = 'Δε = 0.00 INT8';
@@ -2418,7 +2418,7 @@
 
             if (c === 'help') {
                 appendTermLine('CANARY SPEC v4.0 &bull; SOLANA DIAGNOSTIC COMMANDS:', 'log-highlight');
-                appendTermLine('  status     - Query Solana anchor slot and committee state');
+                appendTermLine('  status     - Show simulated slot and committee state');
                 appendTermLine('  nodes      - Inspect active GPU cluster topology & TEE attestations');
                 appendTermLine('  bench      - Run simulated CAP-FFN LLaMA-3 Proof of Intelligence check');
                 appendTermLine('  verify     - Evaluate BN254 KZG polynomial opening commitment');
@@ -2433,9 +2433,9 @@
             } else if (c === 'nodes') {
                 appendTermLine('ACTIVE VALIDATOR HIERARCHY (Poincaré Hyperbolic Disk):', 'log-highlight');
                 appendTermLine('  Tier 0 (Root)  : Apex Singularity (Mark #06 Needled Singularity)');
-                appendTermLine('  Tier 1 (Coord) : 8x H100 SXM5 Coordinators &bull; NVIDIA Hopper CC &bull; 500k $33RD');
-                appendTermLine('  Tier 2 (Hubs)  : 16x B200 NVL Reduction Hubs &bull; Intel TDX 2.0 &bull; 250k $33RD');
-                appendTermLine('  Tier 3 (Edge)  : 40x RTX 4090 Distributed Edge &bull; AMD SEV-SNP &bull; 50k $33RD');
+                appendTermLine('  Tier 1 (Coord) : 8x H100 SXM5 Coordinators &bull; NVIDIA Hopper CC &bull; 500k ARC units');
+                appendTermLine('  Tier 2 (Hubs)  : 16x B200 NVL Reduction Hubs &bull; Intel TDX 2.0 &bull; 250k ARC units');
+                appendTermLine('  Tier 3 (Edge)  : 40x RTX 4090 Distributed Edge &bull; AMD SEV-SNP &bull; 50k ARC units');
             } else if (c === 'bench') {
                 appendTermLine('[BENCH] Executing CAP-FFN LLaMA-3-8B PoI kernel challenge...', 'log-dim');
                 setTimeout(() => {
@@ -2459,8 +2459,8 @@
                 }
             } else if (c === 'tokenomics') {
                 appendTermLine('TOKENOMICS & EMISSION PARAMETERS:', 'log-highlight');
-                appendTermLine('  Hard Supply Cap : 33,000,000 $33RD');
-                appendTermLine('  Genesis Epoch   : Epoch 0 &bull; 0.7135 $33RD / block');
+                appendTermLine('  Hard Supply Cap : 33,000,000 ARC units');
+                appendTermLine('  Genesis Epoch   : Epoch 0 &bull; 0.7135 ARC units / block');
                 appendTermLine('  Buyback-Burn    : 10% commercial revenue routed to market buyback crank');
                 appendTermLine('  Canary Staking  : Slashing penalty enforced via on-chain contract');
             } else if (c === 'clear') {
