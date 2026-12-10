@@ -1,9 +1,9 @@
-# Singularity Arc
+# Singularity Protocol
 ## Verifiable AI compute with Solana settlement
 Research draft · v0.1
 
 ### Abstract
-A buyer outsourcing inference cannot infer from a response alone which model ran, which inputs were used, or whether the provider followed the agreed computation. Singularity Arc proposes a job protocol in which a buyer commits to execution terms, a worker returns output with independently checkable evidence, and a Solana program settles according to a policy pinned when the job was opened.
+A buyer outsourcing inference cannot infer from a response alone which model ran, which inputs were used, or whether the provider followed the agreed computation. Singularity Protocol proposes a job protocol in which a buyer commits to execution terms, a worker returns output with independently checkable evidence, and a Solana program settles according to a policy pinned when the job was opened.
 
 ### 1. Job commitments
 A job binds an identifier, model and runtime digests, an input commitment, a deadline and an evidence policy. The runtime digest includes the quantization and rounding rules. Where a job requires deterministic generation, the terms also fix the decoding procedure and randomness. Encode and domain-separate those fields before hashing so that receipts cannot be reused across jobs or deployments.

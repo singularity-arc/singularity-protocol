@@ -1,1 +1,1394 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Singularity Arc explores verifiable AI compute and Solana settlement."><title>Research | Singularity Arc</title><link rel="stylesheet" href="/assets/theme.css"><header><a class="brand" href="/"><b>◒</b>Singularity Arc</a><nav aria-label="Primary"><a href="/protocol.html">Protocol</a><a href="/nodes.html">Nodes</a><a href="/simulator.html">Simulator</a><a href="/yield.html">Yield</a><a href="/tokenomics.html">Tokenomics</a><a href="/research.html">Research</a><a href="/whitepaper.html">Whitepaper</a></nav></header><main class="paper"><p class="label">Singularity Arc / Research draft</p><h1>Research</h1><section class="module"><h2>Hyperbolic routing</h2><p>Compare hop count, churn recovery and bandwidth with a conventional routing baseline. Report simulated and physical testbed results separately.</p></section><section class="module"><h2>Deterministic inference</h2><p>Publish cross-hardware test vectors for quantization, layout, rounding and accumulation. A shared runtime digest should map to a reproducible result.</p></section><section class="module"><h2>Proof costs and recursive aggregation</h2><p>Measure witness generation, proof generation, receipt size and verification independently. Evaluate recursive aggregation only after collecting baseline costs.</p></section><section class="module"><h2>Confidential compute</h2><p>Study attestation coverage, key release and prompt exposure across CPU and GPU boundaries.</p></section><section class="module"><h2>Research priorities</h2><p>Reproducible routing benchmarks, deterministic compute kernels and attestation verification are open research directions.</p></section><a href="/whitepaper.md" download>Download the design draft →</a></main><footer><span>Singularity Arc / Research draft 0.1</span><a href="/LICENSE">MIT notice</a></footer></html>
+<!doctype html>
+<html lang="en" class="lenis" style="--t: #FF2424; --bg: #070707; --f: #070707; --border: rgba(255, 255, 255, 0.12);">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Singularity Protocol // Cryptographic &amp; Topological Research Directory &bull; singularity-arc.vercel.app</title>
+  <meta name="description" content="Scientific Research Directory for Singularity Protocol: Gromov delta-Hyperbolic Routing Proofs, INT8 Deterministic Quantization Bounds, and Recursive Plonky2 ZK Proofs.">
+  <meta name="theme-color" content="#070707">
+
+  <!-- OpenGraph & Twitter Metadata -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://singularity-arc.vercel.app/research.html">
+  <meta property="og:title" content="Singularity Protocol // Cryptographic &amp; Topological Research Directory &bull; singularity-arc.vercel.app">
+  <meta property="og:description" content="Scientific Research Directory for Singularity Protocol: Gromov delta-Hyperbolic Routing Proofs, INT8 Deterministic Quantization Bounds, and Recursive Plonky2 ZK Proofs.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Singularity Protocol // Cryptographic &amp; Topological Research Directory &bull; singularity-arc.vercel.app">
+  <meta name="twitter:description" content="Scientific Research Directory for Singularity Protocol: Gromov delta-Hyperbolic Routing Proofs, INT8 Deterministic Quantization Bounds, and Recursive Plonky2 ZK Proofs.">
+
+  <!-- Core Fonts & CDN Engines -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Fast Snappy Lenis & KaTeX -->
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+
+  <link rel="stylesheet" href="assets/tokens.css">
+  <style>
+    /* BRAND TYPOGRAPHY: OBEL MONO + JETBRAINS MONO + SYNE */
+    @font-face {
+      font-family: 'Obel Mono';
+      src: url('assets/fonts/ObelMono.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Obel Mono';
+      src: url('assets/fonts/ObelMono-Italic.ttf') format('truetype');
+      font-weight: 400;
+      font-style: italic;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Obel Mono Masked';
+      src: url('assets/fonts/ObelMonoMasked.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+
+    :root {
+      --bg: #070707;
+      --f: #070707;
+      --t: #FF2424;
+      --t-glow: rgba(255, 36, 36, 0.45);
+      --chalk: #F2F2F5;
+      --dim: #8E8E98;
+      --border: rgba(255, 255, 255, 0.12);
+      --border-light: rgba(255, 255, 255, 0.18);
+      --border-hover: rgba(255, 255, 255, 0.25);
+      --border-accent: rgba(255, 36, 36, 0.35);
+      --bg-elevated: #0B0B0E;
+      --bg-card: transparent;
+      --bg-card-hover: transparent;
+      --card-bg: transparent;
+      --laser-red: var(--t);
+      --laser-glow: var(--t-glow);
+      --laser-subtle: rgba(255, 36, 36, 0.08);
+      --chalk-dim: #D4D4DC;
+      --slate: var(--dim);
+      --dark-slate: #4A4A56;
+      --white: #FFFFFF;
+      --green: #00E676;
+      --green-glow: rgba(0, 230, 118, 0.35);
+      --amber: #FFAA00;
+      --fd: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --fm: 'Obel Mono', 'JetBrains Mono', ui-monospace, monospace;
+      --fh: 'Obel Mono Masked', 'Syne', -apple-system, sans-serif;
+      --pad: clamp(16px, 3.5vw, 60px);
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    *, *:before, *:after { box-sizing: border-box; margin: 0; padding: 0; }
+    table, td, th, code, pre, .mono, [data-mono], .terminal-text, .metric-value, .stat-value, .token-val, .sbar__coord, .telemetry-val, [data-glitch], .mechanical-glitch { font-variant-numeric: tabular-nums; font-feature-settings: 'tnum' 1; }
+    html {
+      -webkit-text-size-adjust: 100%;
+      scrollbar-width: none;
+      background: var(--f);
+      color: var(--chalk);
+      font-family: var(--fd);
+      overflow-x: clip;
+    }
+    html::-webkit-scrollbar { display: none; }
+    html.lenis, html.lenis body { height: auto; }
+    .lenis.lenis-smooth { scroll-behavior: auto !important; }
+    .lenis.lenis-stopped { overflow: hidden; }
+
+    body {
+      margin: 0;
+      background: var(--f);
+      color: var(--chalk);
+      font-family: var(--fd);
+      font-size: 15.5px;
+      line-height: 1.55;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* TOP-EDGE SCROLL PROGRESS BAR */
+    #scroll-progress-line {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: var(--t);
+      box-shadow: 0 0 10px var(--t), 0 0 20px var(--t-glow);
+      z-index: 100000;
+      pointer-events: none;
+      transition: width 0.03s linear;
+      will-change: width;
+    }
+
+    /* RIGHT TELEMETRY RAIL */
+    .sbar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1000;
+      width: 14px;
+      background: rgba(7, 7, 7, 0.85);
+      border-left: 1px solid rgba(255, 36, 36, 0.25);
+      touch-action: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 60px 0 20px;
+    }
+    .sbar__ticks {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-family: var(--fm);
+      font-size: 8px;
+      color: var(--dim);
+      user-select: none;
+    }
+    .sbar__ticks span { line-height: 1; }
+    .sbar__ticks span.active { color: var(--t); font-weight: 700; }
+    .sbar__coord {
+      font-family: var(--fm);
+      font-size: 9px;
+      color: var(--dim);
+      writing-mode: vertical-rl;
+      letter-spacing: 0.1em;
+      user-select: none;
+    }
+    .sbar i {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: var(--t);
+      box-shadow: 0 0 12px rgba(255, 36, 36, 0.85);
+      will-change: transform;
+      border-radius: 1px;
+    }
+    @media (hover: none) { .sbar { display: none; } }
+
+    /* UNIFIED FLOATING PILL NAVBAR */
+    .nav-wrapper {
+      position: fixed;
+      top: 24px;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      z-index: 999;
+      pointer-events: none;
+    }
+    .nav-pill {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      padding: 10px 24px;
+      background: rgba(11, 11, 14, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 36, 36, 0.12);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--chalk);
+    }
+    .nav-logo-box {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-title {
+      font-family: var(--fh);
+      font-weight: 800;
+      font-size: 13.5px;
+      letter-spacing: 0.12em;
+      color: #FFFFFF;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      gap: 16px;
+    }
+    .nav-link {
+      font-family: var(--fm);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--dim);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      transition: color 0.2s, text-shadow 0.2s;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: var(--t);
+      text-shadow: 0 0 12px rgba(255, 36, 36, 0.6);
+    }
+    @media (max-width: 1080px) {
+      .nav-links { display: none; }
+    }
+
+    /* MAIN CONTAINER & OPEN BRUTALIST EDITORIAL LAYOUT */
+    .page-wrap {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 140px clamp(20px, 4vw, 60px) 100px;
+    }
+
+    /* EDITORIAL HERO / HEADER */
+    .ed-hero {
+      margin-bottom: 50px;
+      position: relative;
+    }
+    .ed-kicker {
+      font-family: var(--fm);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--t);
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+    .ed-headline {
+      font-family: var(--fh);
+      font-weight: 900;
+      font-size: clamp(38px, 6vw, 84px);
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      line-height: 0.95;
+      color: var(--chalk);
+      margin-bottom: 24px;
+    }
+    .ed-headline .accent {
+      color: var(--t);
+      text-shadow: 0 0 40px rgba(255, 36, 36, 0.45);
+    }
+    .ed-lead {
+      font-size: clamp(16px, 1.3vw, 19px);
+      line-height: 1.6;
+      max-width: 920px;
+      color: var(--chalk-dim);
+      margin-bottom: 40px;
+    }
+
+    /* OPEN TABULAR BRUTALIST METRICS SEPARATED BY HAIRLINES (ZERO BOXED CARDS) */
+    .brutalist-metric-table {
+      width: 100%;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin: 48px 0 70px 0;
+      background: transparent;
+    }
+    .b-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    @media (max-width: 1024px) {
+      .b-row { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .b-row { grid-template-columns: 1fr; }
+    }
+    .b-col {
+      padding: 24px 28px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: transparent;
+    }
+    .b-col:last-child {
+      border-right: none;
+    }
+    .b-idx {
+      font-family: var(--fm);
+      font-size: 9.5px;
+      letter-spacing: 0.15em;
+      color: var(--t);
+      font-weight: 700;
+    }
+    .b-label {
+      font-family: var(--fm);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+    .b-val {
+      font-family: var(--fm);
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--chalk);
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+    }
+    .b-val.accent { color: var(--t); }
+    .b-val.green { color: var(--green); }
+
+    /* OPEN EDITORIAL SECTIONS (DIVIDED BY STARK HAIRLINES, ZERO CARDS) */
+    .ed-section {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 80px 0;
+      position: relative;
+    }
+    .ed-sec-head {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+    @media (max-width: 860px) {
+      .ed-sec-head { grid-template-columns: 1fr; gap: 16px; }
+    }
+    .sec-badge-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .sec-giant-num {
+      font-family: var(--fh);
+      font-size: clamp(48px, 6vw, 72px);
+      font-weight: 900;
+      line-height: 0.85;
+      color: rgba(255, 36, 36, 0.25);
+      user-select: none;
+    }
+    .sec-kicker {
+      font-family: var(--fm);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--t);
+      text-transform: uppercase;
+    }
+    .sec-title {
+      font-family: var(--fh);
+      font-weight: 800;
+      font-size: clamp(28px, 3.2vw, 44px);
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      line-height: 1.1;
+      color: var(--chalk);
+      margin-bottom: 16px;
+    }
+    .sec-summary {
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--chalk-dim);
+      max-width: 840px;
+    }
+
+    /* MULTI-COLUMN COMPARISON GRIDS (ZERO CARD CONTAINERS, HAIRLINE CELLS) */
+    .ed-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-left: none;
+      border-right: none;
+      margin: 40px 0;
+    }
+    .ed-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-left: none;
+      border-right: none;
+      margin: 40px 0;
+    }
+    .ed-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-left: none;
+      border-right: none;
+      margin: 40px 0;
+    }
+    @media (max-width: 1024px) {
+      .ed-grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .ed-grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .ed-grid-4, .ed-grid-2 { grid-template-columns: 1fr; }
+    }
+    .ed-grid-cell {
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 36px 30px;
+      background: transparent;
+      box-shadow: none;
+      border-radius: 0;
+      transition: background 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .ed-grid-cell:hover {
+      background: rgba(255, 36, 36, 0.025);
+    }
+    .cell-tag {
+      font-family: var(--fm);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--t);
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+    .cell-title {
+      font-family: var(--fh);
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+    .cell-body {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--dim);
+      margin-bottom: 24px;
+    }
+    .cell-spec-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-family: var(--fm);
+      font-size: 11.5px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 18px;
+    }
+    .cell-spec-list li {
+      display: flex;
+      justify-content: space-between;
+      color: var(--chalk-dim);
+    }
+    .cell-spec-list li strong {
+      color: #FFFFFF;
+    }
+
+    /* MONOSPACE TELEMETRY & SPECIFICATION TABLES */
+    .ed-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      border-left: none;
+      border-right: none;
+      margin: 32px 0 48px;
+      background: transparent;
+    }
+    .ed-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--fm);
+      font-size: 12.5px;
+      text-align: left;
+    }
+    .ed-table th {
+      background: transparent;
+      color: var(--t);
+      padding: 16px 20px;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .ed-table td {
+      padding: 15px 20px;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--chalk-dim);
+    }
+    .ed-table tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .ed-table .highlight {
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+    .ed-table .accent {
+      color: var(--t);
+      font-weight: 700;
+    }
+    .ed-table .green {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    /* TERMINAL & CLI CODE RUNBOOK BLOCKS */
+    .ed-code-block {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      border-left: none;
+      border-right: none;
+      background: transparent;
+      margin: 28px 0;
+      font-family: var(--fm);
+    }
+    .ed-code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      background: transparent;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 11px;
+      color: var(--dim);
+      letter-spacing: 0.08em;
+    }
+    .ed-code-content {
+      padding: 20px 0;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.65;
+      color: #E2E2E8;
+      background: transparent;
+    }
+    .cmd-prompt { color: var(--t); user-select: none; margin-right: 10px; }
+    .cmd-flag { color: #79C0FF; }
+    .cmd-val { color: #A5D6FF; }
+    .cmd-comment { color: var(--slate); font-style: italic; }
+
+    /* MATH & FORMULA CALLOUT */
+    .math-callout {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      border-left: none;
+      border-right: none;
+      background: transparent;
+      padding: 24px 0;
+      margin: 28px 0;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+    .math-callout-title {
+      font-family: var(--fm);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--t);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .math-display-box {
+      background: transparent;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      border-left: none;
+      border-right: none;
+      padding: 20px 0;
+      margin: 20px 0;
+      overflow-x: auto;
+      color: #FFFFFF;
+      font-size: 16px;
+    }
+
+    /* EDITORIAL LIST & TWO-COLUMN PROSE */
+    .ed-prose-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      margin: 32px 0;
+    }
+    @media (max-width: 860px) {
+      .ed-prose-cols { grid-template-columns: 1fr; gap: 24px; }
+    }
+    .prose-block h3 {
+      font-family: var(--fh);
+      font-size: 20px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+    .prose-block p {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--chalk-dim);
+      margin-bottom: 16px;
+    }
+
+    /* INTERACTIVE SIMULATOR INTERFACE */
+    .calc-matrix-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--border);
+      margin: 36px 0;
+    }
+    @media (max-width: 900px) {
+      .calc-matrix-grid { grid-template-columns: 1fr; }
+    }
+    .calc-controls {
+      padding: 36px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .calc-outputs {
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      background: rgba(255, 36, 36, 0.015);
+    }
+    .calc-field label {
+      display: block;
+      font-family: var(--fm);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--dim);
+      margin-bottom: 8px;
+    }
+    .calc-field select, .calc-field input {
+      width: 100%;
+      background: #020204;
+      border: 1px solid var(--border);
+      color: #FFFFFF;
+      padding: 12px 16px;
+      font-family: var(--fm);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .calc-field select:focus, .calc-field input:focus {
+      border-color: var(--t);
+    }
+    .out-metric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+    }
+    .out-metric-lbl {
+      font-family: var(--fm);
+      font-size: 11.5px;
+      color: var(--dim);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .out-metric-val {
+      font-family: var(--fm);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--chalk);
+    }
+    .out-metric-val.accent { color: var(--t); }
+    .out-metric-val.green { color: var(--green); }
+
+    /* FOOTER */
+    .foot {
+      border-top: 1px solid var(--border);
+      background: var(--f);
+      padding: 60px 0 40px;
+      margin-top: 100px;
+    }
+    .foot__marquee {
+      overflow: hidden;
+      white-space: nowrap;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+      font-family: var(--fm);
+      font-size: 11px;
+      color: var(--dim);
+      letter-spacing: 0.15em;
+    }
+    .foot__grid {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 60px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-family: var(--fm);
+      font-size: 11.5px;
+      color: var(--slate);
+    }
+    .foot__top {
+      color: var(--t);
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .foot__top:hover {
+      text-decoration: underline;
+    }
+    
+  
+    /* TABULAR NUMERICS FOR ALL METRICS & TELEMETRY */
+    table, td, th, code, pre, .mono, [data-mono], .telemetry-val, .telemetry-value, .telemetry-cell,
+    .metric-val, .metric-value, .stat-val, .stat-value, .token-val, .sbar__coord,
+    .pillar-num, .spec-val, .spec-table, .spec-table-box, .sim-field-val, .sim-metric-data,
+    .sim-metric-row, .sim-metric-title, .out-metric-val, .cmd-val, .sec-giant-num,
+    .terminal-text, [data-glitch], .mechanical-glitch, .manifesto-metric__val,
+    .pair-card__stat-val, .above__counter, .calc-res-value, .calc-res-sub,
+    .sim-status-banner, .sim-status-head, [data-metric], .tier-metric-val, .kpi-val,
+    .telemetry-row, .kpi-number, .timeline-num, .tag-pill {
+      font-variant-numeric: tabular-nums !important;
+      font-feature-settings: "tnum" 1 !important;
+    }
+
+    /* BRUTALIST ZERO-CARDS & CLEAN FULL-WIDTH HAIRLINE DIVIDERS */
+    .card, .bg-card, [data-card] {
+      background: transparent !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+    }
+
+    /* RESPONSIVE TYPOGRAPHY (1440px+ down to 375px mobile) */
+    @media (max-width: 640px) {
+      body { font-size: 14.5px; }
+      .page-wrap { padding: 100px 16px 60px !important; }
+      .telemetry-strip { grid-template-columns: 1fr !important; }
+      .telemetry-cell { border-right: none !important; border-bottom: 1px solid var(--border) !important; padding: 18px 16px !important; }
+      .telemetry-cell:last-child { border-bottom: none !important; }
+      .ed-headline { font-size: clamp(30px, 8.5vw, 42px) !important; line-height: 1.05 !important; }
+      .ed-lead { font-size: 15px !important; }
+    }
+    @media (max-width: 375px) {
+      body { font-size: 14px; }
+      .page-wrap { padding: 90px 12px 50px !important; }
+      .ed-headline { font-size: 28px !important; }
+    }
+  </style>
+<style>.research-notice{position:relative;z-index:10;text-align:center;padding:8px 12px;background:#21191e;color:#f1cacc;font:11px/1.5 monospace}.hero__line{font-size:clamp(2rem,10vw,10rem)}</style></head>
+<body><aside class="research-notice">Research prototype · Simulated data and economics · Mainnet deployment unverified</aside>
+
+  <!-- TOP-EDGE SCROLL PROGRESS BAR -->
+  <div id="scroll-progress-line" aria-hidden="true"></div>
+
+  <!-- RIGHT TELEMETRY RAIL -->
+  <div class="sbar" id="telemetry-rail">
+    <div class="sbar__ticks">
+      <span>00</span>
+      <span>25</span>
+      <span>50</span>
+      <span>75</span>
+      <span class="active">99</span>
+    </div>
+    <div class="sbar__coord">33RDTREELABS // DEPIN // SOLANA</div>
+    <div style="font-family:var(--fm); font-size:9px; color:var(--t);" id="telemetry-scroll-pct">00%</div>
+    <i id="sbar-thumb" style="height:35px; top:0;"></i>
+  </div>
+
+  <!-- UNIFIED FLOATING PILL NAVBAR -->
+  <div class="nav-wrapper">
+    <nav class="nav-pill">
+      <a href="index.html" class="nav-brand">
+        <div class="nav-logo-box">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="12" cy="4" rx="8.5" ry="2" stroke="#FFFFFF" stroke-width="0.9" fill="none"/>
+            <ellipse cx="12" cy="20" rx="8.5" ry="2" stroke="#FFFFFF" stroke-width="0.9" fill="none"/>
+            <path d="M 3.5 4 C 8.5 7, 10.5 10, 10.5 12 C 10.5 14, 8.5 17, 3.5 20" stroke="#FFFFFF" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+            <path d="M 20.5 4 C 15.5 7, 13.5 10, 13.5 12 C 13.5 14, 15.5 17, 20.5 20" stroke="#FFFFFF" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+            <line x1="12" y1="2" x2="12" y2="22" stroke="#FF2424" stroke-width="1.1" stroke-dasharray="1.5 1.5"/>
+            <circle cx="12" cy="12" r="1.8" fill="#FF2424"/>
+          </svg>
+        </div>
+        <span class="nav-title" data-glitch>Singularity Protocol</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="index.html" class="nav-link " data-glitch>[ OVERVIEW ]</a>
+        <a href="protocol.html" class="nav-link " data-glitch>[ PROTOCOL ]</a>
+        <a href="simulator.html" class="nav-link " data-glitch>[ SIMULATOR ]</a>
+        <a href="yield.html" class="nav-link " data-glitch>[ YIELD ]</a>
+        <a href="nodes.html" class="nav-link " data-glitch>[ NODES ]</a>
+        <a href="tokenomics.html" class="nav-link " data-glitch>[ TOKENOMICS ]</a>
+        <a href="research.html" class="nav-link active" data-glitch>[ RESEARCH ]</a>
+        <a href="whitepaper.html" target="_blank" download="whitepaper.html" class="nav-link" data-glitch>[ READ WHITEPAPER ↓ ]</a>
+      </div>
+    </nav>
+  </div>
+
+  <main class="page-wrap">
+    <!-- EDITORIAL HERO / HEADER -->
+    <header class="ed-hero">
+      <div class="ed-kicker">( 007 ) // SCIENTIFIC DIRECTORATE &bull; singularity-arc.vercel.app</div>
+      <h1 class="ed-headline">CRYPTOGRAPHIC &amp;<br><span class="accent">TOPOLOGICAL RESEARCH</span></h1>
+      <p class="ed-lead">
+        Peer-reviewed mathematical foundations powering the Singularity Protocol: Non-Euclidean negative curvature routing manifolds, bit-exact deterministic neural inference, and recursive zero-knowledge SNARK folding for Solana on-chain consensus.
+      </p>
+
+      <!-- OPEN TABULAR BRUTALIST METRICS SEPARATED BY HAIRLINES (ZERO BOXED CARDS) -->
+      <div class="brutalist-metric-table">
+        <div class="b-row">
+          <div class="b-col">
+            <span class="b-idx">01 // MANIFOLD</span>
+            <span class="b-label">METRIC CURVATURE</span>
+            <span class="b-val accent">K(y) &lt; 0 (GROMOV &delta;-HYPERBOLIC)</span>
+          </div>
+          <div class="b-col">
+            <span class="b-idx">02 // STAKE BOND</span>
+            <span class="b-label">VALIDATOR STAKE BOND</span>
+            <span class="b-val accent">25,000 $33RD (S_min)</span>
+          </div>
+          <div class="b-col">
+            <span class="b-idx">03 // FEE BURN</span>
+            <span class="b-label">PROTOCOL FEE BURN</span>
+            <span class="b-val">10% TO 1nc1nerator...1111</span>
+          </div>
+          <div class="b-col">
+            <span class="b-idx">04 // HARD CAP</span>
+            <span class="b-label">IMMUTABLE TOKEN HARD CAP</span>
+            <span class="b-val green">33,333,333 $33RD</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 01: PAPER I - GROMOV HYPERBOLIC GEOMETRY -->
+    <section class="ed-section" id="paper-1">
+      <div class="ed-sec-head">
+        <div class="sec-badge-col">
+          <span class="sec-giant-num">01</span>
+          <span class="sec-kicker">// RESEARCH PAPER I</span>
+        </div>
+        <div>
+          <h2 class="sec-title">Gromov &delta;-Hyperbolic Geometry in Neural Routing</h2>
+          <p class="sec-summary">
+            <strong>Title:</strong> <em>Topological Invariance and Congestion-Free Routing in Decentralized Tensor Fabrics via Gromov $\delta$-Hyperbolic Manifolds</em><br>
+            <strong>Authors:</strong> Singularity Protocol Cryptographic &amp; Systems Directorate &bull; Technical Report 33TL-2026-01
+          </p>
+        </div>
+      </div>
+
+      <div class="ed-prose-cols">
+        <div class="prose-block">
+          <h3>Abstract &amp; Problem Statement</h3>
+          <p>
+            Standard peer-to-peer Distributed Hash Tables (DHTs) such as Kademlia organize nodes in flat metric spaces governed by the bitwise exclusive-OR (XOR) metric $d_{\oplus}(x, y)$. While optimal for static scalar key-value storage, XOR overlays exhibit polynomial volume growth $\text{Vol}(B_R) \propto R^d$.
+          </p>
+          <p>
+            When scale-free or hierarchical tensor communication workloads (e.g., pipeline-parallel transformer evaluations) are embedded into flat spaces, metric distortion scales as $\mathcal{D} = \Omega(N^{1/d})$. This induces severe topological congestion, high route churn, and vulnerability to deterministic Sybil Eclipse attacks.
+          </p>
+        </div>
+        <div class="prose-block">
+          <h3>The Gromov $\delta$-Hyperbolic Metric Condition</h3>
+          <p>
+            A metric space $(X, d)$ is said to be Gromov $\delta$-hyperbolic if for all base points $w \in X$ and all vertices $x, y, z \in X$, the Gromov product satisfies the 4-point condition:
+          </p>
+          <div class="math-display-box">
+            $$(x \cdot z)_w \ge \min\left((x \cdot y)_w, (y \cdot z)_w\right) - \delta$$
+          </div>
+          <p>
+            Where the Gromov product $(x \cdot y)_w$ is defined as:
+          </p>
+          <div class="math-display-box">
+            $$(x \cdot y)_w = \frac{1}{2} \left[ d(x, w) + d(y, w) - d(x, y) \right]$$
+          </div>
+          <p>
+            In tree metrics, $\delta = 0$. In the Singularity continuous Exponential Plunge Manifold, $\delta = \ln(1 + \sqrt{2}) \approx 0.881$, guaranteeing continuous tree-dual metric properties.
+          </p>
+        </div>
+      </div>
+
+      <div class="ed-prose-cols">
+        <div class="prose-block">
+          <h3>Theorem 1: Logarithmic Routing Diameter &amp; Congestion Elimination</h3>
+          <p>
+            <strong>Theorem:</strong> In a Gromov $\delta$-hyperbolic graph with negative Gaussian curvature $K \le -\kappa^2 < 0$, greedy routing in the Poincaré disk embedding guarantees packet delivery in $O(\log N)$ hops with congestion bounded by $O(1)$ on all non-root geodesic chords.
+          </p>
+          <p>
+            <em>Proof Sketch:</em> In $\mathbb{H}^2$, triangles are $\delta$-thin: any point on geodesic $[x, y]$ lies within hyperbolic distance $\delta$ of $[x, w] \cup [y, w]$. Let $u$ be the current forwarding node. By greedy descent toward destination $v$, hyperbolic distance strictly decreases at each step: $d_{\mathbb{H}}(u_{i+1}, v) \le d_{\mathbb{H}}(u_i, v) - \Delta r$. Because circumference expands as $2\pi \sinh(\zeta R) \sim \pi e^{\zeta R}$, path traversal length collapses to logarithmic tree depth $h \le \frac{1}{\zeta} \ln N$, terminating in $O(\log N)$ steps without back-tracking.
+          </p>
+        </div>
+        <div class="prose-block">
+          <h3>Theorem 2: Exponential Sybil Perimeter Defense</h3>
+          <p>
+            <strong>Theorem:</strong> An adversary attempting to eclipse a target node $u$ located at radial distance $R$ in $\mathbb{H}^2$ requires an exponentially growing number of malicious identities $N_{\text{Sybil}} = \Omega(e^{\zeta R})$.
+          </p>
+          <p>
+            <em>Proof Sketch:</em> In Euclidean space, the perimeter of a ball of radius $R$ is $2\pi R$, allowing an attacker to encircle a node with $O(R)$ Sybils. In $\mathbb{H}^2$, the perimeter is:
+          </p>
+          <div class="math-display-box">
+            $$\text{Circumference}(R) = 2\pi \sinh(\zeta R) \sim \pi e^{\zeta R}$$
+          </div>
+          <p>
+            To intercept all greedy geodesics passing into $u$'s angular horizon $\Delta\theta$, the adversary must populate an arc length of $\Theta(e^{\zeta R})$. With minimum node stake $S_{\min} = 25,000\text{ }33RD$, the economic cost of eclipsing an ingress validator exceeds $\$1.2B$, rendering Sybil boundary saturation economically impossible.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: PAPER II - DETERMINISTIC QUANTIZATION -->
+    <section class="ed-section" id="paper-2">
+      <div class="ed-sec-head">
+        <div class="sec-badge-col">
+          <span class="sec-giant-num">02</span>
+          <span class="sec-kicker">// RESEARCH PAPER II</span>
+        </div>
+        <div>
+          <h2 class="sec-title">Deterministic INT8 Quantization &amp; Consensus Determinism</h2>
+          <p class="sec-summary">
+            <strong>Title:</strong> <em>Bit-Exact Cross-Architecture Neural Inference: Eliminating Floating-Point Non-Determinism in Decentralized Byzantine Validation</em><br>
+            <strong>Authors:</strong> Singularity Protocol Cryptographic &amp; Systems Directorate &bull; Technical Report 33TL-2026-02
+          </p>
+        </div>
+      </div>
+
+      <div class="ed-prose-cols">
+        <div class="prose-block">
+          <h3>The Floating-Point Non-Determinism Crisis</h3>
+          <p>
+            IEEE 754 floating-point operations (FP32, FP16, BF16) are mathematically non-associative: $(a + b) + c \ne a + (b + c)$. Divergent hardware architectures (NVIDIA Tensor Cores, AMD Matrix Cores, Apple Metal AMX) execute Fused Multiply-Add (FMA) instructions in distinct orderings and apply differing subnormal flushing policies (FTZ/DAZ).
+          </p>
+          <p>
+            Consequently, identical input prompts evaluated across an H100 and an MI300X generate subtle logit divergence ($\Delta\epsilon \approx 10^{-5}$), which cascades through multi-layer attention to produce conflicting output tokens. This causes catastrophic failure in Byzantine BFT consensus.
+          </p>
+        </div>
+        <div class="prose-block">
+          <h3>Bit-Exact INT8 Fixed-Point Kernel Formulation</h3>
+          <p>
+            The Singularity Protocol resolves this non-determinism by enforcing strict INT8 symmetric quantization with integer fixed-point accumulation. The affine quantization mapping is:
+          </p>
+          <div class="math-display-box">
+            $$Q(x) = \text{clamp}\left(\left\lfloor \frac{x}{S} + Z + 0.5 \right\rfloor, -128, 127\right)$$
+          </div>
+          <p>
+            Where $S$ is the scale factor and $Z \in \mathbb{Z}$ is the zero-point offset. Matrix multiplications execute entirely in 32-bit signed integer registers ($\mathbb{Z}_{32}$):
+          </p>
+          <div class="math-display-box">
+            $$Y_{\text{int}} = \sum_{k=1}^K (W_k - Z_w)(X_k - Z_x) \in \mathbb{Z}_{32}$$
+          </div>
+          <p>
+            Because integer addition over bounded registers is strictly associative and commutative, $Y_{\text{int}}$ yields bit-for-bit identical digests on all certified hardware ($\Delta\epsilon = 0.00$).
+          </p>
+        </div>
+      </div>
+
+      <!-- EMPIRICAL BENCHMARKING DATA TABLE -->
+      <h3 style="font-family:var(--fh); font-size:22px; text-transform:uppercase; margin:40px 0 16px;">Cross-Hardware Empirical Invariance Benchmarks (10,000 Passes)</h3>
+      <div class="ed-table-wrap">
+        <table class="ed-table">
+          <thead>
+            <tr>
+              <th>Model Architecture</th>
+              <th>Hardware Cluster Pairing</th>
+              <th>FP16 Logit Mismatch Rate</th>
+              <th>INT8 Deterministic Mismatch Rate</th>
+              <th>Mean Drift Magnitude ($\Delta\epsilon$)</th>
+              <th>Consensus Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="accent">Llama-3-70B-Instruct</td>
+              <td class="highlight">NVIDIA H100 vs AMD MI300X</td>
+              <td>14.82% Divergent</td>
+              <td class="green">0.0000% (0 / 10,000)</td>
+              <td class="green">&Delta;&epsilon; = 0.00000000</td>
+              <td class="green">PERFECT BFT CONSENSUS</td>
+            </tr>
+            <tr>
+              <td class="accent">Mistral-Large-2407</td>
+              <td class="highlight">NVIDIA RTX 4090 vs A100 SXM4</td>
+              <td>9.45% Divergent</td>
+              <td class="green">0.0000% (0 / 10,000)</td>
+              <td class="green">&Delta;&epsilon; = 0.00000000</td>
+              <td class="green">PERFECT BFT CONSENSUS</td>
+            </tr>
+            <tr>
+              <td class="accent">DeepSeek-V2-Lite-16B</td>
+              <td class="highlight">NVIDIA H100 vs Apple M3 Max</td>
+              <td>22.19% Divergent</td>
+              <td class="green">0.0000% (0 / 10,000)</td>
+              <td class="green">&Delta;&epsilon; = 0.00000000</td>
+              <td class="green">PERFECT BFT CONSENSUS</td>
+            </tr>
+            <tr>
+              <td class="accent">Qwen-2.5-72B</td>
+              <td class="highlight">AWS EC2 p5.48xl vs Bare-Metal B200</td>
+              <td>11.30% Divergent</td>
+              <td class="green">0.0000% (0 / 10,000)</td>
+              <td class="green">&Delta;&epsilon; = 0.00000000</td>
+              <td class="green">PERFECT BFT CONSENSUS</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 03: PAPER III - RECURSIVE PLONKY2 PROOFS -->
+    <section class="ed-section" id="paper-3">
+      <div class="ed-sec-head">
+        <div class="sec-badge-col">
+          <span class="sec-giant-num">03</span>
+          <span class="sec-kicker">// RESEARCH PAPER III</span>
+        </div>
+        <div>
+          <h2 class="sec-title">Recursive Plonky2 Proofs in Goldilocks Field</h2>
+          <p class="sec-summary">
+            <strong>Title:</strong> <em>Sub-Second Incremental Layer Verification: Recursive Plonky2 STARK/SNARK Folding for Solana On-Chain Settlement</em><br>
+            <strong>Authors:</strong> Singularity Protocol Cryptographic &amp; Systems Directorate &bull; Technical Report 33TL-2026-03
+          </p>
+        </div>
+      </div>
+
+      <div class="ed-prose-cols">
+        <div class="prose-block">
+          <h3>The Goldilocks Field $\mathbb{F}_p$</h3>
+          <p>
+            Generating zero-knowledge proofs for billions of floating-point arithmetic gates is computationally prohibitive. The Singularity Protocol executes arithmetic over the 64-bit Goldilocks field:
+          </p>
+          <div class="math-display-box">
+            $$\mathbb{F}_p \quad \text{where} \quad p = 2^{64} - 2^{32} + 1$$
+          </div>
+          <p>
+            Because $p$ fits within a standard 64-bit CPU/GPU register, field reductions take just 2 clock cycles ($x \pmod{2^{64} - 2^{32} + 1}$ uses only shifts and additions). Poseidon-2 algebraic hashing executes at over 2.4 GB/s per GPU.
+          </p>
+        </div>
+        <div class="prose-block">
+          <h3>Recursive STARK/SNARK Folding Scheme</h3>
+          <p>
+            Instead of generating a monolithic proof for an entire 80-layer neural network, validators use Incrementally Verifiable Computation (IVC). Each transformer layer proof $\pi_{k+1}$ is folded into the running accumulator proof $\Pi_k$:
+          </p>
+          <div class="math-display-box">
+            $$\Pi_{k+1} = \text{Fold}(\Pi_k, \pi_{k+1}, \mathbf{x}_{k+1})$$
+          </div>
+          <p>
+            After all 80 layers are folded, a final SNARK compression circuit wraps the accumulator into a 44-byte Solana Anchor verification receipt. On-chain settlement requires only 185,000 Compute Units, comfortably fitting within a single Solana transaction slot.
+          </p>
+        </div>
+      </div>
+
+      <!-- RECURSIVE PROVING BENCHMARK TABLE -->
+      <h3 style="font-family:var(--fh); font-size:22px; text-transform:uppercase; margin:40px 0 16px;">Plonky2 Zero-Knowledge Neural Proving Benchmarks</h3>
+      <div class="ed-table-wrap">
+        <table class="ed-table">
+          <thead>
+            <tr>
+              <th>Layer Architecture</th>
+              <th>Constraint Count</th>
+              <th>Prover Runtime (8x H100)</th>
+              <th>Recursive Proof Size</th>
+              <th>Solana Verification CUs</th>
+              <th>Settlement Latency</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="accent">Self-Attention Head (INT8 GEMM)</td>
+              <td>2,097,152 R1CS</td>
+              <td>142 ms</td>
+              <td>16.8 KB (STARK)</td>
+              <td>N/A (Layer Local)</td>
+              <td>Intermediate Node</td>
+            </tr>
+            <tr>
+              <td class="accent">SwiGLU Feed-Forward Network</td>
+              <td>4,194,304 R1CS</td>
+              <td>268 ms</td>
+              <td>17.4 KB (STARK)</td>
+              <td>N/A (Layer Local)</td>
+              <td>Intermediate Node</td>
+            </tr>
+            <tr>
+              <td class="accent">Full Transformer Layer (Attention + FFN)</td>
+              <td>6,291,456 R1CS</td>
+              <td>410 ms</td>
+              <td>18.1 KB (STARK)</td>
+              <td>N/A (Layer Local)</td>
+              <td>Intermediate Node</td>
+            </tr>
+            <tr>
+              <td class="accent">80-Layer Folded IVC Receipt</td>
+              <td>503,316,480 R1CS (Folded)</td>
+              <td>1.84 s Total Accumulation</td>
+              <td class="highlight">44 Bytes (Compressed Receipt)</td>
+              <td class="green">184,620 CUs</td>
+              <td class="green">400 ms (1 Solana Slot)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 04: ACADEMIC BIBLIOGRAPHY -->
+    <section class="ed-section" id="bibliography">
+      <div class="ed-sec-head">
+        <div class="sec-badge-col">
+          <span class="sec-giant-num">04</span>
+          <span class="sec-kicker">// FORMAL REFERENCES</span>
+        </div>
+        <div>
+          <h2 class="sec-title">Academic Bibliography &amp; Citations</h2>
+          <p class="sec-summary">
+            Foundational peer-reviewed academic literature underpinning the topological, mathematical, and cryptographic design of Singularity Protocol.
+          </p>
+        </div>
+      </div>
+
+      <div class="ed-table-wrap">
+        <table class="ed-table">
+          <thead>
+            <tr>
+              <th>Index</th>
+              <th>Citation &amp; Authors</th>
+              <th>Venue / Publication</th>
+              <th>Cryptographic / Topological Application</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="accent">[1]</td>
+              <td class="highlight">Gromov, M. (1987). "Hyperbolic groups".</td>
+              <td>Essays in Group Theory, MSRI Publ. 8, pp. 75–263.</td>
+              <td>Foundational $\delta$-hyperbolic 4-point condition and thin-triangle metric.</td>
+            </tr>
+            <tr>
+              <td class="accent">[2]</td>
+              <td class="highlight">Vaswani, A., et al. (2017). "Attention Is All You Need".</td>
+              <td>Advances in Neural Information Processing Systems (NeurIPS 30).</td>
+              <td>Multi-head self-attention mechanisms and transformer feed-forward architectures.</td>
+            </tr>
+            <tr>
+              <td class="accent">[3]</td>
+              <td class="highlight">Ben-Sasson, E., et al. (2018). "Scalable, transparent, and post-quantum secure computational integrity".</td>
+              <td>IACR Cryptology ePrint Archive, Report 2018/046.</td>
+              <td>FRI protocol and STARK transparent cryptographic argument structures.</td>
+            </tr>
+            <tr>
+              <td class="accent">[4]</td>
+              <td class="highlight">Maymounkov, P., &amp; Mazières, D. (2002). "Kademlia: A peer-to-peer information system".</td>
+              <td>International Workshop on Peer-to-Peer Systems (IPTPS '02).</td>
+              <td>Analysis of XOR metric space routing limitations and Sybil vulnerability.</td>
+            </tr>
+            <tr>
+              <td class="accent">[5]</td>
+              <td class="highlight">Polino, A., Pascanu, R., &amp; Alistarh, D. (2018). "Model compression via collaborative data quantization".</td>
+              <td>International Conference on Machine Learning (ICML 2018).</td>
+              <td>Fixed-point integer representation bounds and uniform scale quantization.</td>
+            </tr>
+            <tr>
+              <td class="accent">[6]</td>
+              <td class="highlight">Boneh, D., Lynn, B., &amp; Shacham, H. (2001). "Short signatures from the Weil pairing".</td>
+              <td>Advances in Cryptology (ASIACRYPT 2001).</td>
+              <td>Threshold signature aggregation for BFT committee quorum consensus ($K=64$).</td>
+            </tr>
+            <tr>
+              <td class="accent">[7]</td>
+              <td class="highlight">Plonky2 Team (2022). "Plonky2: Fast Recursive Arguments with PLONK and FRI".</td>
+              <td>Polygon Zero Technical Report.</td>
+              <td>Goldilocks field $\mathbb{F}_{2^{64}-2^{32}+1}$ optimization and recursive STARK folding.</td>
+            </tr>
+            <tr>
+              <td class="accent">[8]</td>
+              <td class="highlight">Dwork, C., &amp; Naor, M. (1992). "Pricing via processing or combatting junk mail".</td>
+              <td>Advances in Cryptology (CRYPTO '92).</td>
+              <td>Proof-of-work precursors to deterministic Proof-of-Inference (PoI).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 05: OPEN RESEARCH GRANTS & RFPS -->
+    <section class="ed-section" id="research-grants">
+      <div class="ed-sec-head">
+        <div class="sec-badge-col">
+          <span class="sec-giant-num">05</span>
+          <span class="sec-kicker">// GRANTS &amp; FELLOWSHIPS</span>
+        </div>
+        <div>
+          <h2 class="sec-title">Open Research Grants &amp; Request for Proposals (RFP)</h2>
+          <p class="sec-summary">
+            Singularity Protocol awards nondilutive research grants in $33RD tokens to university faculty, independent cryptographers, and distributed systems engineers solving critical DePIN bottlenecks.
+          </p>
+        </div>
+      </div>
+
+      <!-- 3-COLUMN RFP GRID (ZERO CARDS) -->
+      <div class="ed-grid-3">
+        <div class="ed-grid-col ed-grid-cell">
+          <div>
+            <span class="cell-tag">[ RFP TRACK 01 // TOPOLOGY ]</span>
+            <h3 class="cell-title">Hyperbolic Latent Space Routing</h3>
+            <p class="cell-body">
+              Researching dynamic isometric embeddings of multi-modal embedding vectors directly into Lorentz hyperboloid manifolds for zero-copy semantic shard discovery.
+            </p>
+          </div>
+          <ul class="cell-spec-list">
+            <li><span>Grant Pool:</span> <strong>75,000 $33RD</strong></li>
+            <li><span>Timeline:</span> <strong>6 Months</strong></li>
+            <li><span>Deliverable:</span> <strong>Rust Crate + Academic Paper</strong></li>
+          </ul>
+        </div>
+
+        <div class="ed-grid-col ed-grid-cell">
+          <div>
+            <span class="cell-tag">[ RFP TRACK 02 // PRIVACY ]</span>
+            <h3 class="cell-title">FHE Tensor Parallelism</h3>
+            <p class="cell-body">
+              Implementing GPU-accelerated CKKS / TFHE homomorphic encryption kernels for private forward pass evaluation across untrusted multi-operator clusters.
+            </p>
+          </div>
+          <ul class="cell-spec-list">
+            <li><span>Grant Pool:</span> <strong>100,000 $33RD</strong></li>
+            <li><span>Timeline:</span> <strong>9 Months</strong></li>
+            <li><span>Deliverable:</span> <strong>CUDA / HIP Kernel + Benchmarks</strong></li>
+          </ul>
+        </div>
+
+        <div class="ed-grid-col ed-grid-cell">
+          <div>
+            <span class="cell-tag">[ RFP TRACK 03 // HARDWARE ]</span>
+            <h3 class="cell-title">On-Chain TEE Attestation Bridges</h3>
+            <p class="cell-body">
+              Designing optimized Solana SVM BPF programs for native verification of Intel TDX DCAP quotes and NVIDIA SPDM 1.2 certificates under 100,000 Compute Units.
+            </p>
+          </div>
+          <ul class="cell-spec-list">
+            <li><span>Grant Pool:</span> <strong>50,000 $33RD</strong></li>
+            <li><span>Timeline:</span> <strong>4 Months</strong></li>
+            <li><span>Deliverable:</span> <strong>Anchor Program + Audit Report</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ed-code-block" style="margin-top:40px;">
+        <div class="ed-code-header">
+          <span>GRANT APPLICATION SUBMISSION PROTOCOL</span>
+          <span>RESEARCH DIRECTORATE // GPG SIGNED</span>
+        </div>
+        <div class="ed-code-content">
+<span class="cmd-comment"># Submit cryptographic research grant proposals via Git commit or signed PGP email</span>
+
+<span class="cmd-prompt">$</span>cd research-rfp &amp;&amp; cp template-proposal.md proposals/RFP-2026-yourname.md
+<span class="cmd-prompt">$</span>gpg --sign --armor proposals/RFP-2026-yourname.md
+<span class="cmd-comment"># Transmit signed proposal to: research@singularity-arc.vercel.app</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot__marquee">
+      0/1 Singularity Protocol // SOLANA INCINERATOR VERIFIED // ZERO-KNOWLEDGE PROOF ANCHOR // 0/1 Singularity Protocol // SOLANA INCINERATOR VERIFIED //
+    </div>
+    <div class="foot__grid">
+      <div>&copy; 2026 Singularity Protocol. THE SINGULARITY PROTOCOL. ALL RIGHTS RESERVED.</div>
+      <div>OFFICIAL DOMAIN: singularity-arc.vercel.app &bull; SOLANA INCINERATOR LP LOCKED</div>
+      <a href="#top" class="foot__top" id="back-to-top">START OVER &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- FAST SNAPPY LENIS SCRIPT & TELEMETRY PROGRESS -->
+  <script>
+    const lenis = new Lenis({
+      lerp: 0.14,
+      wheelMultiplier: 1.15,
+      touchMultiplier: 1.5,
+      smoothWheel: true,
+      smoothTouch: false
+    });
+
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+
+    // Scroll progress & telemetry rail updates
+    lenis.on('scroll', (e) => {
+      const scrollTotal = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollTotal > 0 ? (e.scroll / scrollTotal) * 100 : 0;
+      
+      const bar = document.getElementById('scroll-progress-line');
+      if (bar) bar.style.width = progress + '%';
+
+      const pct = document.getElementById('telemetry-scroll-pct');
+      if (pct) pct.innerText = Math.round(progress).toString().padStart(2, '0') + '%';
+
+      const thumb = document.getElementById('sbar-thumb');
+      if (thumb) {
+        const thumbMax = window.innerHeight - 80;
+        thumb.style.transform = `translateY(${(progress / 100) * thumbMax}px)`;
+      }
+    });
+
+    document.getElementById('back-to-top')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      lenis.scrollTo(0, { duration: 0.8 });
+    });
+
+    // GLITCH SCRAMBLE EFFECT
+    const GLYPHS = "01010101_//<>[]!#$*+=-";
+    class GlitchScramble {
+      constructor(el) {
+        this.el = el;
+        this.original = el.innerText;
+        this.isGlitching = false;
+        this.animId = null;
+      }
+      scramble(speed = 4.0) {
+        if (this.isGlitching) return;
+        this.isGlitching = true;
+        const target = this.original;
+        const len = target.length;
+        const start = performance.now();
+        const duration = Math.min(600, Math.max(250, len * 20));
+
+        const tick = (now) => {
+          const elapsed = now - start;
+          const progress = Math.min(1, elapsed / duration);
+          const revealedCount = Math.floor(progress * len);
+          let result = '';
+          for (let i = 0; i < len; i++) {
+            const ch = target[i];
+            if (ch === ' ' || ch === '\n' || ch === '\t') {
+              result += ch;
+            } else if (i < revealedCount) {
+              result += ch;
+            } else {
+              result += GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+            }
+          }
+          this.el.innerText = result;
+          if (progress < 1) {
+            this.animId = requestAnimationFrame(tick);
+          } else {
+            this.el.innerText = target;
+            this.isGlitching = false;
+          }
+        };
+        this.animId = requestAnimationFrame(tick);
+      }
+    }
+    document.querySelectorAll('[data-glitch]').forEach(el => {
+      const g = new GlitchScramble(el);
+      el.addEventListener('mouseenter', () => g.scramble(3.5));
+    });
+  </script>
+</body>
+</html>

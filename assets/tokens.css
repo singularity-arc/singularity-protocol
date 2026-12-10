@@ -1,0 +1,95 @@
+/**
+ * Singularity Protocol // UNIFIED BRUTALIST DESIGN TOKENS
+ * Canonical Specification: assets/design-tokens.json
+ * Official Domain: singularity-arc.vercel.app
+ * Palette: Pure Obsidian (#070707), Stark White (#FFFFFF), Official Crimson Red (#FF2424)
+ */
+
+:root {
+  /* =====================================================================
+     CORE CONTRACT VARIABLES (MANDATORY TOKENS)
+     ===================================================================== */
+  --bg: #070707;
+  --f: #070707;
+  --t: #FF2424;
+  --t-glow: rgba(255, 36, 36, 0.45);
+  --chalk: #F2F2F5;
+  --dim: #8E8E98;
+  --border: rgba(255, 255, 255, 0.12);
+
+  /* CANONICAL EXTENSIONS */
+  --background_void: #000000;
+  --background_obsidian: #070707;
+  --background_elevated: #0B0B0E;
+  --primary_crimson: #FF2424;
+  --primary_crimson_glow: rgba(255, 36, 36, 0.45);
+  --primary_crimson_subtle: rgba(255, 36, 36, 0.08);
+  --text_stark: #FFFFFF;
+  --text_chalk: #F2F2F5;
+  --text_dim: #8E8E98;
+  --text_muted: #5A5A66;
+  --hairline_border: rgba(255, 255, 255, 0.12);
+  --hairline_accent: rgba(255, 36, 36, 0.35);
+  --accent_green: #00E676;
+
+  /* BACKWARD-COMPATIBILITY ALIASES */
+  --laser-red: var(--t);
+  --laser-glow: var(--t-glow);
+  --laser-subtle: rgba(255, 36, 36, 0.08);
+  --slate: var(--dim);
+  --dark-slate: #4A4A56;
+  --chalk-dim: #D4D4DC;
+  --white: #FFFFFF;
+  --green: #00E676;
+  --green-glow: rgba(0, 230, 118, 0.35);
+
+  /* BORDER SPECIFICATIONS */
+  --border-light: rgba(255, 255, 255, 0.18);
+  --border-hover: rgba(255, 255, 255, 0.25);
+  --border-accent: rgba(255, 36, 36, 0.35);
+
+  /* ZERO-CARD ENFORCEMENT VARIABLES */
+  --card-bg: transparent;
+  --bg-card: transparent;
+  --bg-card-hover: transparent;
+
+  /* TYPOGRAPHY TOKENS */
+  --fd: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --fm: 'Obel Mono', 'JetBrains Mono', ui-monospace, monospace;
+  --fh: 'Obel Mono Masked', 'Syne', -apple-system, sans-serif;
+
+  /* GLOBAL TABULAR NUMERICS */
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* =======================================================================
+   TABULAR NUMERICS ENFORCEMENT FOR ALL METRICS, TELEMETRY & DATA ELEMENTS
+   ======================================================================= */
+:root, body, table, td, th, code, pre, .mono, [data-mono],
+.telemetry-val, .telemetry-value, .telemetry-cell,
+.metric-val, .metric-value, .stat-val, .stat-value, .token-val, .sbar__coord,
+.pillar-num, .spec-val, .spec-table, .spec-table-box, .sim-field-val, .sim-metric-data,
+.sim-metric-row, .sim-metric-title, .out-metric-val, .cmd-val, .sec-giant-num,
+.terminal-text, [data-glitch], .mechanical-glitch, .manifesto-metric__val,
+.pair-card__stat-val, .above__counter, .calc-res-value, .calc-res-sub {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* =======================================================================
+   BRUTALIST ZERO-CARDS & CLEAN HAIRLINE ENFORCEMENT
+   ======================================================================= */
+.card, .bg-card, [data-card] {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+/* CLEAN HAIRLINE DIVIDERS */
+.hairline-divider {
+  width: 100%;
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  margin: 0;
+}

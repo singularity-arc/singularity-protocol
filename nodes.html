@@ -1,1 +1,1565 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Singularity Arc explores verifiable AI compute and Solana settlement."><title>Node operations | Singularity Arc</title><link rel="stylesheet" href="/assets/theme.css"><header><a class="brand" href="/"><b>◒</b>Singularity Arc</a><nav aria-label="Primary"><a href="/protocol.html">Protocol</a><a href="/nodes.html">Nodes</a><a href="/simulator.html">Simulator</a><a href="/yield.html">Yield</a><a href="/tokenomics.html">Tokenomics</a><a href="/research.html">Research</a><a href="/whitepaper.html">Whitepaper</a></nav></header><main class="paper"><p class="label">Singularity Arc / Research draft</p><h1>Node operations</h1><p>Proposed operator roles and readiness checks. Hardware classes are illustrative.</p><div class="grid-modules"><section class="module"><h2>Edge worker</h2><p>Run small deterministic challenge workloads and measure local throughput.</p></section><section class="module"><h2>Cluster worker</h2><p>Serve pinned model shards with predictable memory and bandwidth.</p></section><section class="module"><h2>Foundation node</h2><p>Provide longer-running worker and verification capacity.</p></section><section class="module"><h2>Datacenter pod</h2><p>Coordinate multi-GPU workloads with explicit interconnect and availability budgets.</p></section></div><h2>Operator readiness checklist</h2><div class="result checklist"><label><input type="checkbox"> Pin the model and runtime digests</label><label><input type="checkbox"> Pass deterministic inference vectors</label><label><input type="checkbox"> Measure power, memory and bandwidth</label><label><input type="checkbox"> Set up signer isolation and monitoring</label><label><input type="checkbox"> Validate attestation if required by the policy</label></div><section class="module"><h2>Attestation and networking</h2><p>Intel TDX, AMD SEV-SNP and NVIDIA confidential compute require separate trust policies. Validate report freshness and bind the report to the workload identity. The proposed operator design uses peer discovery and gossip, with staged retries when a worker becomes unavailable.</p></section><a href="/yield.html">Estimate operating costs →</a></main><footer><span>Singularity Arc / Research draft 0.1</span><a href="/LICENSE">MIT notice</a></footer></html>
+<!doctype html>
+<html lang="en" class="lenis" style="--t: #FF2424; --bg: #070707; --f: #070707; --border: rgba(255, 255, 255, 0.12);">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Singularity Protocol // Node Operator &amp; Validator Architecture &bull; singularity-arc.vercel.app</title>
+  <meta name="description" content="Comprehensive Node Operator & Validator Manual for Singularity Protocol Singularity Protocol: Multi-TEE Remote Attestation, Hardware Matrix, Slashing Proof Register, and CLI Daemon Runbook.">
+  <meta name="theme-color" content="#070707">
+
+  <!-- OpenGraph & Twitter Metadata -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://singularity-arc.vercel.app/nodes.html">
+  <meta property="og:title" content="Singularity Protocol // Node Operator &amp; Validator Architecture &bull; singularity-arc.vercel.app">
+  <meta property="og:description" content="Comprehensive Node Operator & Validator Manual for Singularity Protocol Singularity Protocol: Multi-TEE Remote Attestation, Hardware Matrix, Slashing Proof Register, and CLI Daemon Runbook.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Singularity Protocol // Node Operator &amp; Validator Architecture &bull; singularity-arc.vercel.app">
+  <meta name="twitter:description" content="Comprehensive Node Operator & Validator Manual for Singularity Protocol Singularity Protocol: Multi-TEE Remote Attestation, Hardware Matrix, Slashing Proof Register, and CLI Daemon Runbook.">
+
+  <!-- Core Fonts & CDN Engines -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Fast Snappy Lenis & KaTeX -->
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+
+  <link rel="stylesheet" href="assets/tokens.css">
+  <style>
+
+    :root {
+      --bg: #070707;
+      --f: #070707;
+      --t: #FF2424;
+      --t-glow: rgba(255, 36, 36, 0.45);
+      --chalk: #F2F2F5;
+      --dim: #8E8E98;
+      --border: rgba(255, 255, 255, 0.12);
+      --border-light: rgba(255, 255, 255, 0.18);
+      --border-hover: rgba(255, 255, 255, 0.25);
+      --border-accent: rgba(255, 36, 36, 0.35);
+      --bg-elevated: #0B0B0E;
+      --bg-card: transparent;
+      --bg-card-hover: transparent;
+      --card-bg: transparent;
+      --laser-red: var(--t);
+      --laser-glow: var(--t-glow);
+      --laser-subtle: rgba(255, 36, 36, 0.08);
+      --chalk-dim: #D4D4DC;
+      --slate: var(--dim);
+      --dark-slate: #4A4A56;
+      --white: #FFFFFF;
+      --green: #00E676;
+      --green-glow: rgba(0, 230, 118, 0.35);
+      --amber: #FFAA00;
+      --fd: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --fm: 'Obel Mono', 'JetBrains Mono', ui-monospace, monospace;
+      --fh: 'Obel Mono Masked', 'Syne', -apple-system, sans-serif;
+      --pad: clamp(16px, 3.5vw, 60px);
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    *, *:before, *:after { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      -webkit-text-size-adjust: 100%;
+      scrollbar-width: none;
+      background: var(--f);
+      color: var(--chalk);
+      font-family: var(--fd);
+      overflow-x: clip;
+    }
+    html::-webkit-scrollbar { display: none; }
+    html.lenis, html.lenis body { height: auto; }
+    .lenis.lenis-smooth { scroll-behavior: auto !important; }
+    .lenis.lenis-stopped { overflow: hidden; }
+
+    body {
+      margin: 0;
+      background: var(--f);
+      color: var(--chalk);
+      font-family: var(--fd);
+      font-size: 15.5px;
+      line-height: 1.55;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* TOP-EDGE SCROLL PROGRESS BAR */
+    #scroll-progress-line {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: var(--t);
+      box-shadow: 0 0 10px var(--t), 0 0 20px var(--t-glow);
+      z-index: 100000;
+      pointer-events: none;
+      transition: width 0.03s linear;
+      will-change: width;
+    }
+
+    /* RIGHT TELEMETRY RAIL */
+    .sbar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1000;
+      width: 14px;
+      background: rgba(7, 7, 7, 0.85);
+      border-left: 1px solid rgba(255, 36, 36, 0.25);
+      touch-action: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 60px 0 20px;
+    }
+    .sbar__ticks {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-family: var(--fm);
+      font-size: 8px;
+      color: var(--dim);
+      user-select: none;
+    }
+    .sbar__ticks span { line-height: 1; }
+    .sbar__ticks span.active { color: var(--t); font-weight: 700; }
+    .sbar__coord {
+      font-family: var(--fm);
+      font-size: 9px;
+      color: var(--dim);
+      writing-mode: vertical-rl;
+      letter-spacing: 0.1em;
+      user-select: none;
+    }
+    .sbar i {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: var(--t);
+      box-shadow: 0 0 12px rgba(255, 36, 36, 0.85);
+      will-change: transform;
+      border-radius: 1px;
+    }
+    @media (hover: none) { .sbar { display: none; } }
+
+    /* UNIFIED FLOATING PILL NAVBAR */
+    .nav-wrapper {
+      position: fixed;
+      top: 24px;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      z-index: 999;
+      pointer-events: none;
+    }
+    .nav-pill {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      padding: 10px 24px;
+      background: rgba(11, 11, 14, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 36, 36, 0.12);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--chalk);
+    }
+    .nav-logo-box {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-title {
+      font-family: var(--fh);
+      font-weight: 800;
+      font-size: 13.5px;
+      letter-spacing: 0.12em;
+      color: #FFFFFF;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      gap: 16px;
+    }
+    .nav-link {
+      font-family: var(--fm);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--dim);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      transition: color 0.2s, text-shadow 0.2s;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: var(--t);
+      text-shadow: 0 0 12px rgba(255, 36, 36, 0.6);
+    }
+    @media (max-width: 1080px) {
+      .nav-links { display: none; }
+    }
+
+    /* MAIN CONTAINER & OPEN BRUTALIST EDITORIAL LAYOUT */
+    .page-wrap {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 140px clamp(20px, 4vw, 60px) 100px;
+    }
+
+    /* EDITORIAL HERO / HEADER */
+    .ed-hero {
+      margin-bottom: 50px;
+      position: relative;
+    }
+    .ed-kicker {
+      font-family: var(--fm);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--t);
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+    .ed-headline {
+      font-family: var(--fh);
+      font-weight: 900;
+      font-size: clamp(38px, 6vw, 84px);
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      line-height: 0.95;
+      color: var(--chalk);
+      margin-bottom: 24px;
+    }
+    .ed-headline .accent {
+      color: var(--t);
+      text-shadow: 0 0 40px rgba(255, 36, 36, 0.45);
+    }
+    .ed-lead {
+      font-size: clamp(16px, 1.3vw, 19px);
+      line-height: 1.6;
+      max-width: 920px;
+      color: var(--chalk-dim);
+      margin-bottom: 40px;
+    }
+
+    /* OPEN TABULAR BRUTALIST METRICS SEPARATED BY HAIRLINES (ZERO BOXED CARDS) */
+    .brutalist-metric-table {
+      width: 100%;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin: 48px 0 70px 0;
+      background: transparent;
+    }
+    .b-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    @media (max-width: 1024px) {
+      .b-row { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .b-row { grid-template-columns: 1fr; }
+    }
+    .b-col {
+      padding: 24px 28px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: transparent;
+    }
+    .b-col:last-child {
+      border-right: none;
+    }
+    .b-idx {
+      font-family: var(--fm);
+      font-size: 9.5px;
+      letter-spacing: 0.15em;
+      color: var(--t);
+      font-weight: 700;
+    }
+    .b-label {
+      font-family: var(--fm);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+    .b-val {
+      font-family: var(--fm);
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--chalk);
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+    }
+    .b-val.accent { color: var(--t); }
+    .b-val.green { color: var(--green); }
+
+    /* OPEN EDITORIAL SECTIONS (DIVIDED BY STARK HAIRLINES, ZERO CARDS) */
+    .ed-section {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 80px 0;
+      position: relative;
+    }
+    .ed-sec-head {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+    @media (max-width: 860px) {
+      .ed-sec-head { grid-template-columns: 1fr; gap: 16px; }
+    }
+    .sec-badge-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .sec-giant-num {
+      font-family: var(--fh);
+      font-size: clamp(48px, 6vw, 72px);
+      font-weight: 900;
+      line-height: 0.85;
+      color: rgba(255, 36, 36, 0.25);
+      user-select: none;
+    }
+    .sec-kicker {
+      font-family: var(--fm);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--t);
+      text-transform: uppercase;
+    }
+    .sec-title {
+      font-family: var(--fh);
+      font-weight: 800;
+      font-size: clamp(28px, 3.2vw, 44px);
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      line-height: 1.1;
+      color: var(--chalk);
+      margin-bottom: 16px;
+    }
+    .sec-summary {
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--chalk-dim);
+      max-width: 840px;
+    }
+
+    /* MULTI-COLUMN COMPARISON GRIDS (ZERO CARD CONTAINERS, HAIRLINE CELLS) */
+    .ed-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-left: none;
+      border-right: none;
+      margin: 40px 0;
+    }
+    .ed-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-left: none;
+      border-right: none;
+      margin: 40px 0;
+    }
+    .ed-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-left: none;
+      border-right: none;
+      margin: 40px 0;
+    }
+    @media (max-width: 1024px) {
+      .ed-grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .ed-grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .ed-grid-4, .ed-grid-2 { grid-template-columns: 1fr; }
+    }
+    .ed-grid-cell {
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 36px 30px;
+      background: transparent;
+      box-shadow: none;
+      border-radius: 0;
+      transition: background 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .ed-grid-cell:hover {
+      background: rgba(255, 36, 36, 0.025);
+    }
+    .cell-tag {
+      font-family: var(--fm);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--t);
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+    .cell-title {
+      font-family: var(--fh);
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+    .cell-body {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--dim);
+      margin-bottom: 24px;
+    }
+    .cell-spec-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-family: var(--fm);
+      font-size: 11.5px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 18px;
+    }
+    .cell-spec-list li {
+      display: flex;
+      justify-content: space-between;
+      color: var(--chalk-dim);
+    }
+    .cell-spec-list li strong {
+      color: #FFFFFF;
+    }
+
+    /* MONOSPACE TELEMETRY & SPECIFICATION TABLES */
+    .ed-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      border-left: none;
+      border-right: none;
+      margin: 32px 0 48px;
+      background: transparent;
+    }
+    .ed-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--fm);
+      font-size: 12.5px;
+      text-align: left;
+    }
+    .ed-table th {
+      background: transparent;
+      color: var(--t);
+      padding: 16px 20px;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .ed-table td {
+      padding: 15px 20px;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--chalk-dim);
+    }
+    .ed-table tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .ed-table .highlight {
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+    .ed-table .accent {
+      color: var(--t);
+      font-weight: 700;
+    }
+    .ed-table .green {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    /* TERMINAL & CLI CODE RUNBOOK BLOCKS */
+    .ed-code-block {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      border-left: none;
+      border-right: none;
+      background: transparent;
+      margin: 28px 0;
+      font-family: var(--fm);
+    }
+    .ed-code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      background: transparent;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 11px;
+      color: var(--dim);
+      letter-spacing: 0.08em;
+    }
+    .ed-code-content {
+      padding: 20px 0;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.65;
+      color: #E2E2E8;
+      background: transparent;
+    }
+    .cmd-prompt { color: var(--t); user-select: none; margin-right: 10px; }
+    .cmd-flag { color: #79C0FF; }
+    .cmd-val { color: #A5D6FF; }
+    .cmd-comment { color: var(--slate); font-style: italic; }
+
+    /* MATH & FORMULA CALLOUT */
+    .math-callout {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      border-left: none;
+      border-right: none;
+      background: transparent;
+      padding: 24px 0;
+      margin: 28px 0;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+    .math-callout-title {
+      font-family: var(--fm);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--t);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .math-display-box {
+      background: transparent;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      border-left: none;
+      border-right: none;
+      padding: 20px 0;
+      margin: 20px 0;
+      overflow-x: auto;
+      color: #FFFFFF;
+      font-size: 16px;
+    }
+
+    /* EDITORIAL LIST & TWO-COLUMN PROSE */
+    .ed-prose-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      margin: 32px 0;
+    }
+    @media (max-width: 860px) {
+      .ed-prose-cols { grid-template-columns: 1fr; gap: 24px; }
+    }
+    .prose-block h3 {
+      font-family: var(--fh);
+      font-size: 20px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+    .prose-block p {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--chalk-dim);
+      margin-bottom: 16px;
+    }
+
+    /* INTERACTIVE SIMULATOR INTERFACE */
+    .calc-matrix-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--border);
+      margin: 36px 0;
+    }
+    @media (max-width: 900px) {
+      .calc-matrix-grid { grid-template-columns: 1fr; }
+    }
+    .calc-controls {
+      padding: 36px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .calc-outputs {
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      background: rgba(255, 36, 36, 0.015);
+    }
+    .calc-field label {
+      display: block;
+      font-family: var(--fm);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--dim);
+      margin-bottom: 8px;
+    }
+    .calc-field select, .calc-field input {
+      width: 100%;
+      background: #020204;
+      border: 1px solid var(--border);
+      color: #FFFFFF;
+      padding: 12px 16px;
+      font-family: var(--fm);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .calc-field select:focus, .calc-field input:focus {
+      border-color: var(--t);
+    }
+    .out-metric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+    }
+    .out-metric-lbl {
+      font-family: var(--fm);
+      font-size: 11.5px;
+      color: var(--dim);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .out-metric-val {
+      font-family: var(--fm);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--chalk);
+    }
+    .out-metric-val.accent { color: var(--t); }
+    .out-metric-val.green { color: var(--green); }
+
+    /* FOOTER */
+    .foot {
+      border-top: 1px solid var(--border);
+      background: var(--f);
+      padding: 60px 0 40px;
+      margin-top: 100px;
+    }
+    .foot__marquee {
+      overflow: hidden;
+      white-space: nowrap;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+      font-family: var(--fm);
+      font-size: 11px;
+      color: var(--dim);
+      letter-spacing: 0.15em;
+    }
+    .foot__grid {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 60px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-family: var(--fm);
+      font-size: 11.5px;
+      color: var(--slate);
+    }
+    .foot__top {
+      color: var(--t);
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .foot__top:hover {
+      text-decoration: underline;
+    }
+    
+  
+    /* TABULAR NUMERICS FOR ALL METRICS & TELEMETRY */
+    table, td, th, code, pre, .mono, [data-mono], .telemetry-val, .telemetry-value, .telemetry-cell,
+    .metric-val, .metric-value, .stat-val, .stat-value, .token-val, .sbar__coord,
+    .pillar-num, .spec-val, .spec-table, .spec-table-box, .sim-field-val, .sim-metric-data,
+    .sim-metric-row, .sim-metric-title, .out-metric-val, .cmd-val, .sec-giant-num,
+    .terminal-text, [data-glitch], .mechanical-glitch, .manifesto-metric__val,
+    .pair-card__stat-val, .above__counter, .calc-res-value, .calc-res-sub,
+    .sim-status-banner, .sim-status-head, [data-metric], .tier-metric-val, .kpi-val,
+    .telemetry-row, .kpi-number, .timeline-num, .tag-pill {
+      font-variant-numeric: tabular-nums !important;
+      font-feature-settings: "tnum" 1 !important;
+    }
+
+    /* BRUTALIST ZERO-CARDS & CLEAN FULL-WIDTH HAIRLINE DIVIDERS */
+    .card, .bg-card, [data-card] {
+      background: transparent !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+    }
+
+    /* RESPONSIVE TYPOGRAPHY (1440px+ down to 375px mobile) */
+    @media (max-width: 640px) {
+      body { font-size: 14.5px; }
+      .page-wrap { padding: 100px 16px 60px !important; }
+      .telemetry-strip { grid-template-columns: 1fr !important; }
+      .telemetry-cell { border-right: none !important; border-bottom: 1px solid var(--border) !important; padding: 18px 16px !important; }
+      .telemetry-cell:last-child { border-bottom: none !important; }
+      .ed-headline { font-size: clamp(30px, 8.5vw, 42px) !important; line-height: 1.05 !important; }
+      .ed-lead { font-size: 15px !important; }
+    }
+    @media (max-width: 375px) {
+      body { font-size: 14px; }
+      .page-wrap { padding: 90px 12px 50px !important; }
+      .ed-headline { font-size: 28px !important; }
+    }
+  </style>
+<style>.research-notice{position:relative;z-index:10;text-align:center;padding:8px 12px;background:#21191e;color:#f1cacc;font:11px/1.5 monospace}.hero__line{font-size:clamp(2rem,10vw,10rem)}</style></head>
+<body><aside class="research-notice">Research prototype · Simulated data and economics · Mainnet deployment unverified</aside>
+
+  <!-- TOP-EDGE SCROLL PROGRESS BAR -->
+  <div id="scroll-progress-line" aria-hidden="true"></div>
+
+  <!-- RIGHT TELEMETRY RAIL -->
+  <div class="sbar" id="telemetry-rail">
+    <div class="sbar__ticks">
+      <span>00</span>
+      <span>25</span>
+      <span>50</span>
+      <span>75</span>
+      <span class="active">99</span>
+    </div>
+    <div class="sbar__coord">33RDTREELABS // DEPIN // SOLANA</div>
+    <div style="font-family:var(--fm); font-size:9px; color:var(--t);" id="telemetry-scroll-pct">00%</div>
+    <i id="sbar-thumb" style="height:35px; top:0;"></i>
+  </div>
+
+  <!-- UNIFIED FLOATING PILL NAVBAR -->
+  <div class="nav-wrapper">
+    <nav class="nav-pill">
+      <a href="index.html" class="nav-brand">
+        <div class="nav-logo-box">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="12" cy="4" rx="8.5" ry="2" stroke="#FFFFFF" stroke-width="0.9" fill="none"/>
+            <ellipse cx="12" cy="20" rx="8.5" ry="2" stroke="#FFFFFF" stroke-width="0.9" fill="none"/>
+            <path d="M 3.5 4 C 8.5 7, 10.5 10, 10.5 12 C 10.5 14, 8.5 17, 3.5 20" stroke="#FFFFFF" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+            <path d="M 20.5 4 C 15.5 7, 13.5 10, 13.5 12 C 13.5 14, 15.5 17, 20.5 20" stroke="#FFFFFF" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+            <line x1="12" y1="2" x2="12" y2="22" stroke="#FF2424" stroke-width="1.1" stroke-dasharray="1.5 1.5"/>
+            <circle cx="12" cy="12" r="1.8" fill="#FF2424"/>
+          </svg>
+        </div>
+        <span class="nav-title" data-glitch>Singularity Protocol</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="index.html" class="nav-link " data-glitch>[ OVERVIEW ]</a>
+        <a href="protocol.html" class="nav-link " data-glitch>[ PROTOCOL ]</a>
+        <a href="simulator.html" class="nav-link " data-glitch>[ SIMULATOR ]</a>
+        <a href="yield.html" class="nav-link " data-glitch>[ YIELD ]</a>
+        <a href="nodes.html" class="nav-link active" data-glitch>[ NODES ]</a>
+        <a href="tokenomics.html" class="nav-link " data-glitch>[ TOKENOMICS ]</a>
+        <a href="research.html" class="nav-link " data-glitch>[ RESEARCH ]</a>
+        <a href="whitepaper.html" target="_blank" download="whitepaper.html" class="nav-link" data-glitch>[ READ WHITEPAPER ↓ ]</a>
+      </div>
+    </nav>
+  </div>
+
+  <main class="page-wrap">
+    <!-- EDITORIAL HERO / HEADER -->
+    <header class="ed-hero">
+      <div class="ed-kicker">( 005 ) // DEPIN VALIDATOR SPECIFICATION &bull; singularity-arc.vercel.app</div>
+      <h1 class="ed-headline">NODE ARCHITECTURE &amp;<br><span class="accent">OPERATOR RUNBOOK</span></h1>
+      <p class="ed-lead">
+        A Byzantine-Fault-Tolerant distributed compute fabric anchored on Solana. Hardware-enforced Confidential Computing via Multi-TEE remote attestation, deterministic INT8 tensor execution, and cryptographic slashing penalties enforced on-chain.
+      </p>
+
+      <!-- OPEN TABULAR BRUTALIST METRICS SEPARATED BY HAIRLINES (ZERO BOXED CARDS) -->
+      <div class="brutalist-metric-table">
+        <div class="b-row">
+          <div class="b-col">
+            <span class="b-idx">01 // QUORUM</span>
+            <span class="b-label">BYZANTINE COMMITTEE QUORUM</span>
+            <span class="b-val accent">K = 64 NODES (&gt; 2/3 BFT)</span>
+          </div>
+          <div class="b-col">
+            <span class="b-idx">02 // STAKE BOND</span>
+            <span class="b-label">VALIDATOR STAKE BOND</span>
+            <span class="b-val accent">25,000 $33RD (TIER 3)</span>
+          </div>
+          <div class="b-col">
+            <span class="b-idx">03 // FEE BURN</span>
+            <span class="b-label">PROTOCOL FEE BURN</span>
+            <span class="b-val">10% TO 1nc1nerator...1111</span>
+          </div>
+          <div class="b-col">
+            <span class="b-idx">04 // HARD CAP</span>
+            <span class="b-label">IMMUTABLE TOKEN HARD CAP</span>
+            <span class="b-val green">33,333,333 $33RD</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 01: HARDWARE MATRIX -->
+    <section class="ed-section" id="hardware-matrix">
+      <div class="ed-sec-head">
+        <div class="sec-badge-col">
+          <span class="sec-giant-num">01</span>
+          <span class="sec-kicker">// PHYSICAL MATRIX</span>
+        </div>
+        <div>
+          <h2 class="sec-title">Hardware Classification &amp; Compute Tiers</h2>
+          <p class="sec-summary">
+            Nodes in the Singularity Protocol are categorized into four deterministic tiers based on memory bus width, high-bandwidth VRAM, thermal dissipation capacity (TDP), and hardware-enforced remote attestation capabilities. Each tier services a dedicated layer of the Tensor Arbor hierarchy.
+          </p>
+        </div>
+      </div>
+
+      <!-- 4-COLUMN COMPARISON GRID (OPEN EDITORIAL - ZERO BOXED CARDS) -->
+      <div class="ed-grid-4">
+        <div class="ed-grid-col ed-grid-cell">
+          <div>
+            <span class="cell-tag">[ TIER 01 // CANARY EDGE ]</span>
+            <h3 class="cell-title">Edge Canary</h3>
+            <p class="cell-body">
+              Low-latency edge inference, prompt token preprocessing, and speculative decoding verification. Ideal for distributed consumer-grade workstation operators.
+            </p>
+          </div>
+          <ul class="cell-spec-list">
+            <li><span>GPU Target:</span> <strong>1x RTX 4090 / L40S</strong></li>
+            <li><span>VRAM Capacity:</span> <strong>24 GB GDDR6X</strong></li>
+            <li><span>Memory Bus Width:</span> <strong>384-bit</strong></li>
+            <li><span>Peak Bandwidth:</span> <strong>1.008 TB/s</strong></li>
+            <li><span>Thermal TDP:</span> <strong>450W Max</strong></li>
+            <li><span>Host Interconnect:</span> <strong>PCIe Gen4 x16</strong></li>
+            <li><span>Required Stake:</span> <strong>1,000 $33RD</strong></li>
+            <li><span>PoI Multiplier:</span> <strong>1.0x Base Weight</strong></li>
+          </ul>
+        </div>
+
+        <div class="ed-grid-col ed-grid-cell">
+          <div>
+            <span class="cell-tag">[ TIER 02 // CLUSTER WORKER ]</span>
+            <h3 class="cell-title">Cluster Worker</h3>
+            <p class="cell-body">
+              Mid-scale transformer execution, intermediate layer tensor sharding, and INT8 quantized model weight hosting for 8B-34B parameter models.
+            </p>
+          </div>
+          <ul class="cell-spec-list">
+            <li><span>GPU Target:</span> <strong>4x A100 / 8x 4090</strong></li>
+            <li><span>VRAM Capacity:</span> <strong>320 GB HBM2e</strong></li>
+            <li><span>Memory Bus Width:</span> <strong>4096-bit (HBM2e)</strong></li>
+            <li><span>Peak Bandwidth:</span> <strong>2.039 TB/s</strong></li>
+            <li><span>Thermal TDP:</span> <strong>1,600W Enclosure</strong></li>
+            <li><span>Host Interconnect:</span> <strong>NVLink 600 GB/s</strong></li>
+            <li><span>Required Stake:</span> <strong>5,000 $33RD</strong></li>
+            <li><span>PoI Multiplier:</span> <strong>2.8x Weight</strong></li>
+          </ul>
+        </div>
+
+        <div class="ed-grid-col ed-grid-cell">
+          <div>
+            <span class="cell-tag">[ TIER 03 // FOUNDATION VALIDATOR ]</span>
+            <h3 class="cell-title">Foundation Node</h3>
+            <p class="cell-body">
+              Enterprise foundation model hosting (70B-405B MoE architectures), full recursive zero-knowledge proof generation, and BFT consensus committee voting.
+            </p>
+          </div>
+          <ul class="cell-spec-list">
+            <li><span>GPU Target:</span> <strong>8x H100 80GB SXM5</strong></li>
+            <li><span>VRAM Capacity:</span> <strong>640 GB HBM3</strong></li>
+            <li><span>Memory Bus Width:</span> <strong>5120-bit (HBM3)</strong></li>
+            <li><span>Peak Bandwidth:</span> <strong>3.35 TB/s per GPU</strong></li>
+            <li><span>Thermal TDP:</span> <strong>5,600W SXM Tray</strong></li>
+            <li><span>Host Interconnect:</span> <strong>NVLink 900 GB/s</strong></li>
+            <li><span>Required Stake:</span> <strong>25,000 $33RD</strong></li>
+            <li><span>PoI Multiplier:</span> <strong>8.5x Weight</strong></li>
+          </ul>
+        </div>
+
+        <div class="ed-grid-col ed-grid-cell">
+          <div>
+            <span class="cell-tag">[ TIER 04 // SOVEREIGN BACKBONE ]</span>
+            <h3 class="cell-title">Datacenter Pod</h3>
+            <p class="cell-body">
+              Multi-rack supercomputing cluster providing global root routing for the Tensor Arbor manifold, recursive IVC proof aggregation, and ultra-dense training runs.
+            </p>
+          </div>
+          <ul class="cell-spec-list">
+            <li><span>GPU Target:</span> <strong>32x H100 / B200 Pod</strong></li>
+            <li><span>VRAM Capacity:</span> <strong>6.14 TB HBM3e</strong></li>
+            <li><span>Memory Bus Width:</span> <strong>8192-bit (HBM3e)</strong></li>
+            <li><span>Peak Bandwidth:</span> <strong>8.0 TB/s per GPU</strong></li>
+            <li><span>Thermal TDP:</span> <strong>35 kW Liquid Cooled</strong></li>
+            <li><span>Host Interconnect:</span> <strong>NVLink 1.8 TB/s</strong></li>
+            <li><span>Required Stake:</span> <strong>100,000 $33RD</strong></li>
+            <li><span>PoI Multiplier:</span> <strong>32.0x Weight</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- OPEN MONOSPACE HARDWARE SPECIFICATION TABLE -->
+      <div class="ed-table-wrap">
+        <table class="ed-table">
+          <thead>
+            <tr>
+              <th>Compute Tier</th>
+              <th>Processor Engine</th>
+              <th>Memory Bus Width</th>
+              <th>VRAM Bandwidth</th>
+              <th>Host Network Uplink</th>
+              <th>TEE Enclave Support</th>
+              <th>Minimum Bond</th>
+              <th>Attestation SLA</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="accent">TIER 1 (CANARY)</td>
+              <td class="highlight">AD102-300-A1 (RTX 4090)</td>
+              <td>384-bit GDDR6X</td>
+              <td>1,008 GB/s</td>
+              <td>500 Mbps Synchronous</td>
+              <td>Intel SGX v2 / User Enclave</td>
+              <td>1,000 $33RD</td>
+              <td>99.90% Uptime</td>
+            </tr>
+            <tr>
+              <td class="accent">TIER 2 (CLUSTER)</td>
+              <td class="highlight">4x GA100-SXM4-80GB</td>
+              <td>4096-bit HBM2e</td>
+              <td>2,039 GB/s per GPU</td>
+              <td>10 Gbps SFP+ Fiber</td>
+              <td>AMD SEV-SNP (Gen 3 EPYC)</td>
+              <td>5,000 $33RD</td>
+              <td>99.95% Uptime</td>
+            </tr>
+            <tr>
+              <td class="accent">TIER 3 (VALIDATOR)</td>
+              <td class="highlight">8x GH100-SXM5-80GB</td>
+              <td>5120-bit HBM3</td>
+              <td>3,350 GB/s per GPU</td>
+              <td>400 Gbps InfiniBand NDR</td>
+              <td>NVIDIA Hopper CC + Intel TDX</td>
+              <td>25,000 $33RD</td>
+              <td>99.99% Uptime</td>
+            </tr>
+            <tr>
+              <td class="accent">TIER 4 (SOVEREIGN)</td>
+              <td class="highlight">32x B200 / H200 SuperPod</td>
+              <td>8192-bit HBM3e</td>
+              <td>8,000 GB/s per GPU</td>
+              <td>800 Gbps Dark Fiber Fabric</td>
+              <td>Dual-Root SEV-SNP + TDX + CC</td>
+              <td>100,000 $33RD</td>
+              <td>99.999% Uptime</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 02: MULTI-TEE CONFIDENTIAL COMPUTING -->
+    <section class="ed-section" id="tee-attestation">
+      <div class="ed-sec-head">
+        <div class="sec-badge-col">
+          <span class="sec-giant-num">02</span>
+          <span class="sec-kicker">// ZERO-TRUST SECURITY</span>
+        </div>
+        <div>
+          <h2 class="sec-title">Multi-TEE Confidential Computing &amp; Remote Attestation</h2>
+          <p class="sec-summary">
+            Trust in the Singularity Protocol does not rely on validator reputations or subjective human audits. All computation occurs inside hardware-isolated Trusted Execution Environments (TEEs) validated by rigorous cryptographic measurements.
+          </p>
+        </div>
+      </div>
+
+      <div class="ed-prose-cols">
+        <div class="prose-block">
+          <h3>Intel SGX / TDX Remote Attestation</h3>
+          <p>
+            Intel Trust Domain Extensions (TDX) isolates entire virtual machine guests from the host hypervisor, system management mode (SMM), and external DMA buses. During boot, the processor measures the initial state of the memory pages into the <code>MRTD</code> (Measurement of Trust Domain) and <code>RTMR[0..3]</code> (Runtime Measurement Registers).
+          </p>
+          <p>
+            The hardware enclave generates an asymmetric ECDSA P-256 quote signed by the Intel Provisioning Certification Key (PCK). This quote is verified on-chain by the Singularity Protocol Solana Anchor program using the Secp256r1 verification instruction, ensuring that node binaries have not been altered or debugged by the operator.
+          </p>
+        </div>
+        <div class="prose-block">
+          <h3>AMD SEV-SNP Cryptographic Validation</h3>
+          <p>
+            AMD Secure Encrypted Virtualization-Secure Nested Paging (SEV-SNP) provides memory encryption (AES-128/AES-256) with physical hardware page isolation against hypervisor-induced replay attacks, memory remapping, and memory corruption.
+          </p>
+          <p>
+            Each validator node retrieves an attestation report from the AMD Secure Processor (ASP) containing the cryptographic hash of the launch digest, guest policy flags, and the chip's unique Versioned Chip Endorsement Key (VCEK). The Solana verification contract validates the full X.509 certificate path up to the AMD KDS root authority.
+          </p>
+        </div>
+      </div>
+
+      <div class="ed-prose-cols">
+        <div class="prose-block">
+          <h3>NVIDIA Hopper CC (Confidential Computing)</h3>
+          <p>
+            On NVIDIA H100 and B200 platforms, hardware TEE protection extends across the high-speed PCIe Gen5 and NVLink bus directly into the GPU silicon. NVIDIA Hopper Confidential Computing operates in On-Die hardware isolated mode, encrypting all GPU high-bandwidth memory (HBM3) and command queues.
+          </p>
+          <p>
+            Communication between the CPU enclave and the GPU is established via Security Protocol and Data Model (SPDM 1.2) session handshake. The GPU returns an SPDM attestation measurement block containing the exact hash of the GPU microcode, firmware VBIOS, and active security policy, preventing rogue kernel hooks or model weight extraction.
+          </p>
+        </div>
+        <div class="prose-block">
+          <h3>On-Chain Attestation Pipeline</h3>
+          <p>
+            Before a node is permitted to participate in the Byzantine committee ($K=64$), it must post an on-chain Attestation Commitment Transaction. The transaction packages:
+          </p>
+          <ul class="cell-spec-list" style="border:none; padding:0;">
+            <li><span>1. CPU Enclave Quote:</span> <strong>DCAP Intel TDX / AMD SEV-SNP</strong></li>
+            <li><span>2. GPU Device Certificate:</span> <strong>NVIDIA SPDM 1.2 Device Leaf</strong></li>
+            <li><span>3. Model Weight Digest:</span> <strong>Merkle Tree Root over INT8 Tensors</strong></li>
+            <li><span>4. Node Identity Signature:</span> <strong>Ed25519 Validator Keypair</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="math-callout">
+        <div class="math-callout-title">// MATHEMATICAL ATTESTATION INTEGRITY CONDITION</div>
+        $$\text{VerifyAttestation}(Q_{\text{TDX}}, C_{\text{Hopper}}, H_{\text{Weights}}, \text{PubKey}_{\text{Ed25519}}) \equiv 1 \iff \begin{cases} \text{ECDSA\_Verify}(Q_{\text{TDX}}, \text{Root}_{\text{Intel}}) = 1 \\ \text{SPDM\_Validate}(C_{\text{Hopper}}, \text{Root}_{\text{NVIDIA}}) = 1 \\ H(\text{Weights}_{\text{Enclave}}) = H_{\text{Canonical}} \end{cases}$$
+        Failure to satisfy any sub-condition results in immediate hardware rejection and forfeiture of the admission gas fee.
+      </div>
+    </section>
+
+    <!-- SECTION 03: NODE OPERATOR ONBOARDING RUNBOOK -->
+    <section class="ed-section" id="onboarding-manual">
+      <div class="ed-sec-head">
+        <div class="sec-badge-col">
+          <span class="sec-giant-num">03</span>
+          <span class="sec-kicker">// OPERATOR RUNBOOK</span>
+        </div>
+        <div>
+          <h2 class="sec-title">Node Onboarding Manual &amp; CLI Daemon Reference</h2>
+          <p class="sec-summary">
+            A step-by-step production installation runbook for bare-metal enterprise servers running Ubuntu Server 22.04 LTS or 24.04 LTS. Execute these instructions inside a hardened administrative shell.
+          </p>
+        </div>
+      </div>
+
+      <!-- STEP 1 -->
+      <div class="ed-code-block">
+        <div class="ed-code-header">
+          <span>STEP 01: HOST PROVISIONING &amp; KERNEL HARDENING</span>
+          <span>BASH // UBUNTU 22.04 / 24.04 LTS</span>
+        </div>
+        <div class="ed-code-content">
+<span class="cmd-comment"># Update package index and install foundational dependencies</span>
+<span class="cmd-prompt">$</span>sudo apt-get update &amp;&amp; sudo apt-get install -y build-essential curl git jq libssl-dev pkg-config
+
+<span class="cmd-comment"># Configure hugepages and kernel memory locking for zero-copy DMA</span>
+<span class="cmd-prompt">$</span>echo "vm.nr_hugepages = 8192" | sudo tee -a /etc/sysctl.d/99-singularity.conf
+<span class="cmd-prompt">$</span>echo "fs.file-max = 2097152" | sudo tee -a /etc/sysctl.d/99-singularity.conf
+<span class="cmd-prompt">$</span>sudo sysctl -p /etc/sysctl.d/99-singularity.conf
+
+<span class="cmd-comment"># Validate NVIDIA Open Kernel Module 550+ and CUDA 12.4+</span>
+<span class="cmd-prompt">$</span>nvidia-smi --query-gpu=driver_version,name,pstate,temperature.gpu --format=csv
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="ed-code-block">
+        <div class="ed-code-header">
+          <span>STEP 02: DAEMON INITIALIZATION &amp; KEYPAIR GENERATION</span>
+          <span>CLI BINARY // canary-node</span>
+        </div>
+        <div class="ed-code-content">
+<span class="cmd-comment"># Download and verify the signed Singularity Protocol daemon binary</span>
+
+<span class="cmd-prompt">$</span>canary-node --version <span class="cmd-comment"># Verify: canary-node v4.0.2-canary (rev 33rd-c918a)</span>
+
+<span class="cmd-comment"># Initialize node data directory and configuration skeleton</span>
+<span class="cmd-prompt">$</span>canary-node init <span class="cmd-flag">--network</span> <span class="cmd-val">mainnet-beta</span> <span class="cmd-flag">--moniker</span> <span class="cmd-val">"singularity-prod-01"</span> <span class="cmd-flag">--home</span> <span class="cmd-val">~/.33rd/</span>
+
+<span class="cmd-comment"># Generate Ed25519 node identity keypair and print public address</span>
+<span class="cmd-prompt">$</span>canary-node keygen <span class="cmd-flag">--keypair</span> <span class="cmd-val">~/.33rd/validator-identity.json</span>
+<span class="cmd-comment"># Output: [SUCCESS] Validator Identity Pubkey: 33rd7xGqN...8YwP2</span>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="ed-code-block">
+        <div class="ed-code-header">
+          <span>STEP 03: BONDING COLLATERAL STAKE ON SOLANA</span>
+          <span>SOLANA ANCHOR CLI</span>
+        </div>
+        <div class="ed-code-content">
+<span class="cmd-comment"># Deposit minimum required $33RD tokens into validator stake account</span>
+<span class="cmd-prompt">$</span>canary-node stake <span class="cmd-flag">--keypair</span> <span class="cmd-val">~/.33rd/validator-identity.json</span> \
+    <span class="cmd-flag">--amount</span> <span class="cmd-val">25000</span> \
+    <span class="cmd-flag">--tier</span> <span class="cmd-val">h100</span> \
+    <span class="cmd-flag">--rpc</span> <span class="cmd-val">https://api.mainnet-beta.solana.com</span> \
+    <span class="cmd-flag">--program-id</span> <span class="cmd-val">CanaryStake1111111111111111111111111111111111</span>
+
+<span class="cmd-comment"># Verify on-chain stake delegation status</span>
+<span class="cmd-prompt">$</span>canary-node query-stake <span class="cmd-flag">--validator-pubkey</span> <span class="cmd-val">33rd7xGqN...8YwP2</span>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="ed-code-block">
+        <div class="ed-code-header">
+          <span>STEP 04: GENERATE HARDWARE TEE ATTESTATION EVIDENCE</span>
+          <span>SECURITY ATTESTATION</span>
+        </div>
+        <div class="ed-code-content">
+<span class="cmd-comment"># Query hardware TEE registers and synthesize multi-layer cryptographic quote</span>
+<span class="cmd-prompt">$</span>canary-node attest <span class="cmd-flag">--tee</span> <span class="cmd-val">tdx-sev-hopper</span> \
+    <span class="cmd-flag">--quote-out</span> <span class="cmd-val">~/.33rd/attestation.bin</span> \
+    <span class="cmd-flag">--spdm-port</span> <span class="cmd-val">4128</span>
+
+<span class="cmd-comment"># Submit quote to Solana Anchor verification program</span>
+<span class="cmd-prompt">$</span>canary-node submit-attestation <span class="cmd-flag">--quote</span> <span class="cmd-val">~/.33rd/attestation.bin</span> \
+    <span class="cmd-flag">--keypair</span> <span class="cmd-val">~/.33rd/validator-identity.json</span>
+        </div>
+      </div>
+
+      <!-- STEP 5 -->
+      <div class="ed-code-block">
+        <div class="ed-code-header">
+          <span>STEP 05: LAUNCH PRODUCTION SYSTEMD SERVICE</span>
+          <span>SYSTEMD CONFIGURATION</span>
+        </div>
+        <div class="ed-code-content">
+<span class="cmd-comment"># /etc/systemd/system/canary-node.service</span>
+[Unit]
+Description=Singularity Protocol Singularity Node Daemon
+After=network-online.target time-sync.target
+Wants=network-online.target
+
+[Service]
+User=root
+WorkingDirectory=/root/.33rd
+ExecStart=/usr/local/bin/canary-node run \
+    --tier h100 \
+    --gpus 0,1,2,3,4,5,6,7 \
+    --port 9033 \
+    --metrics 9100 \
+    --p2p-addr /ip4/0.0.0.0/tcp/9033 \
+    --rpc-url https://api.mainnet-beta.solana.com \
+    --keypair /root/.33rd/validator-identity.json
+Restart=always
+RestartSec=5s
+LimitNOFILE=1048576
+LimitMEMLOCK=infinity
+
+[Install]
+WantedBy=multi-user.target
+        </div>
+      </div>
+
+      <!-- JSON-RPC API REFERENCE -->
+      <h3 style="font-family:var(--fh); font-size:22px; text-transform:uppercase; margin:40px 0 16px;">Daemon Local JSON-RPC 2.0 API Reference</h3>
+      <div class="ed-table-wrap">
+        <table class="ed-table">
+          <thead>
+            <tr>
+              <th>Method Name</th>
+              <th>Parameters</th>
+              <th>Return Type</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="accent">node_getAttestation</td>
+              <td><code>{"format": "dcap_v4"}</code></td>
+              <td><code>{"quote_hex": String, "cert_chain": String}</code></td>
+              <td>Returns current CPU/GPU hardware attestation binary and X.509 cert bundle.</td>
+            </tr>
+            <tr>
+              <td class="accent">node_submitInferenceBatch</td>
+              <td><code>{"batch_id": U64, "tensors": String}</code></td>
+              <td><code>{"status": "ACK", "slot": U64, "receipt": String}</code></td>
+              <td>Queues INT8 deterministic forward pass inference job to TEE worker thread.</td>
+            </tr>
+            <tr>
+              <td class="accent">node_queryStakeAccount</td>
+              <td><code>{"validator_pubkey": String}</code></td>
+              <td><code>{"staked_33rd": U64, "status": "ACTIVE"}</code></td>
+              <td>Queries Anchor stake vault PDA for current collateral balance and lock status.</td>
+            </tr>
+            <tr>
+              <td class="accent">node_getPeerTopology</td>
+              <td><code>{"depth": 3}</code></td>
+              <td><code>{"peers": Array, "hyperbolic_coord": Object}</code></td>
+              <td>Returns neighboring nodes in Poincaré disk metric space with RTT metrics.</td>
+            </tr>
+            <tr>
+              <td class="accent">node_requestDisputeResolution</td>
+              <td><code>{"divergent_slot": U64, "proof": String}</code></td>
+              <td><code>{"bisection_step": U32, "target_layer": U32}</code></td>
+              <td>Initiates interactive binary bisection dispute on Solana for conflicting logits.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 04: SLASHING PROOF REGISTER -->
+    <section class="ed-section" id="slashing-register">
+      <div class="ed-sec-head">
+        <div class="sec-badge-col">
+          <span class="sec-giant-num">04</span>
+          <span class="sec-kicker">// PROTOCOL DISCIPLINE</span>
+        </div>
+        <div>
+          <h2 class="sec-title">Byzantine Slashing Proof Register &amp; Cryptographic SLA</h2>
+          <p class="sec-summary">
+            The Singularity Protocol enforces cryptographic finality discipline. Any node operator attempting to falsify inference logits, equivocate across slots, or forge hardware attestations is subjected to autonomous on-chain slashing.
+          </p>
+        </div>
+      </div>
+
+      <!-- SLASHING TABLE -->
+      <div class="ed-table-wrap">
+        <table class="ed-table">
+          <thead>
+            <tr>
+              <th>Offense Category</th>
+              <th>Detection Trigger</th>
+              <th>Cryptographic Verification Proof</th>
+              <th>Penalty (% Stake Slashed)</th>
+              <th>Cooldown Freeze</th>
+              <th>Token Route Allocation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="accent">EQUIVOCATION / DOUBLE-SIGNING</td>
+              <td>Conflicting slot headers</td>
+              <td>Two distinct Ed25519 signatures for same slot index</td>
+              <td class="accent">100% COLLATERAL BURN</td>
+              <td>Permanent Blacklist</td>
+              <td>70% Insurance Vault // 30% Incinerator</td>
+            </tr>
+            <tr>
+              <td class="accent">TENSOR WEIGHT POISONING</td>
+              <td>Deterministic logit divergence</td>
+              <td>Bitwise state divergence vector ($\Delta\epsilon &gt; 0.00$)</td>
+              <td class="accent">100% COLLATERAL BURN</td>
+              <td>Permanent Blacklist</td>
+              <td>70% Insurance Vault // 30% Incinerator</td>
+            </tr>
+            <tr>
+              <td class="accent">HARDWARE ATTESTATION FORGERY</td>
+              <td>Invalid TEE signature</td>
+              <td>Broken DCAP / SPDM X.509 certificate chain</td>
+              <td class="accent">100% COLLATERAL BURN</td>
+              <td>Permanent Blacklist</td>
+              <td>100% Solana Incinerator Burn</td>
+            </tr>
+            <tr>
+              <td class="accent">DETERMINISM DRIFT (&Delta;&epsilon; &gt; 0.00)</td>
+              <td>Interactive bisection mismatch</td>
+              <td>SVM RISC-V layer execution trace proof</td>
+              <td>50% COLLATERAL BURN</td>
+              <td>90 Epochs Unbonding Freeze</td>
+              <td>80% Insurance Vault // 20% Incinerator</td>
+            </tr>
+            <tr>
+              <td class="accent">LIVENESS / HEARTBEAT TIMEOUT</td>
+              <td>Missed &gt; 3 consecutive epochs</td>
+              <td>Anchor slot timeout challenge proof</td>
+              <td>5% PROGRESSIVE SLASH</td>
+              <td>14 Epochs (Jail Status)</td>
+              <td>100% Protocol Insurance Vault</td>
+            </tr>
+            <tr>
+              <td class="accent">ZK-PROOF SUBMISSION TIMEOUT</td>
+              <td>Failure to deliver proof &gt; 12 slots</td>
+              <td>Anchor slot clock expiration receipt</td>
+              <td>10% TASK PENALTY</td>
+              <td>7 Epochs Suspension</td>
+              <td>50% Insurance // 50% Incinerator</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="math-callout">
+        <div class="math-callout-title">// ESCALATING BYZANTINE SLASHING FORMULA</div>
+        $$S_{\text{slash}}(\text{offense}) = S_{\text{base}} \times \left(1 + \mu \cdot \frac{N_{\text{byzantine}}}{K}\right)$$
+        Where $S_{\text{base}}$ is the base penalty fraction, $K = 64$ is committee size, $N_{\text{byzantine}}$ is the number of co-violators detected in the current epoch, and escalation factor $\mu = 3.0$. If correlated Byzantine behavior is detected across multiple nodes, penalties rapidly compound toward 100% total burn.
+      </div>
+    </section>
+
+    <!-- SECTION 05: P2P GOSSIP & NETWORK TOPOLOGY -->
+    <section class="ed-section" id="p2p-topology">
+      <div class="ed-sec-head">
+        <div class="sec-badge-col">
+          <span class="sec-giant-num">05</span>
+          <span class="sec-kicker">// NETWORK LAYER</span>
+        </div>
+        <div>
+          <h2 class="sec-title">P2P Network Topology &amp; libp2p Gossip Protocol</h2>
+          <p class="sec-summary">
+            Inter-node communications operate over a high-throughput libp2p Gossipsub v1.1 mesh mapped onto a continuous Gromov $\delta$-hyperbolic Riemannian metric space $\mathbb{H}^2$.
+          </p>
+        </div>
+      </div>
+
+      <div class="ed-prose-cols">
+        <div class="prose-block">
+          <h3>Gossipsub v1.1 Configuration</h3>
+          <p>
+            The protocol enforces a dynamic mesh degree $D = 8$, with lower bound $D_{\text{low}} = 6$ and upper bound $D_{\text{high}} = 12$. A gossip fanout degree $D_{\text{lazy}} = 6$ ensures that transaction broadcasts and inference requests propagate across the entire global network within 120 milliseconds.
+          </p>
+          <p>
+            Heartbeat intervals are tuned to $\tau_{\text{heartbeat}} = 100\text{ ms}$. Peer scoring continuously prunes slow or non-responsive links using exponential decay weighting based on verified delivery latency.
+          </p>
+        </div>
+        <div class="prose-block">
+          <h3>Hyperbolic Coordinate Assignment</h3>
+          <p>
+            Each validator node is assigned fixed radial and angular coordinates $(r, \theta)$ on the Poincaré disk model of $\mathbb{H}^2$. Distance calculations between node $u$ and node $v$ follow the hyperbolic metric:
+          </p>
+          <p style="font-family:var(--fm); font-size:13px; color:var(--chalk);">
+            $$d_{\mathbb{H}}(u, v) = \text{arcosh}\left(1 + 2\frac{\|u - v\|^2}{(1 - \|u\|^2)(1 - \|v\|^2)}\right)$$
+          </p>
+          <p>
+            Greedy hyperbolic routing guarantees message delivery in $O(\log N)$ hops with mathematically proven immunity to routing table saturation attacks.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06: INTERACTIVE YIELD ESTIMATOR -->
+    <section class="ed-section" id="yield-estimator">
+      <div class="ed-sec-head">
+        <div class="sec-badge-col">
+          <span class="sec-giant-num">06</span>
+          <span class="sec-kicker">// ECONOMIC SIMULATION</span>
+        </div>
+        <div>
+          <h2 class="sec-title">Interactive Compute Yield &amp; Revenue Estimator</h2>
+          <p class="sec-summary">
+            Simulate protocol emissions and estimated operational returns across different GPU hardware configurations, current network difficulty, and collateral staking allocations.
+          </p>
+        </div>
+      </div>
+
+      <div class="calc-matrix-grid">
+        <div class="calc-controls">
+          <div class="calc-field">
+            <label for="calc-gpu">Select Hardware Architecture</label>
+            <select id="calc-gpu" onchange="updateNodeYield()">
+              <option value="tier1">Tier 1: 1x RTX 4090 24GB (450W, 1,000 $33RD Stake)</option>
+              <option value="tier2">Tier 2: 4x A100 80GB SXM4 (1,600W, 5,000 $33RD Stake)</option>
+              <option value="tier3" selected>Tier 3: 8x H100 80GB SXM5 (5,600W, 25,000 $33RD Stake)</option>
+              <option value="tier4">Tier 4: 32x H100 Datacenter Pod (35kW, 100,000 $33RD Stake)</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label for="token-price-sim">Simulated Token Price ($33RD / USD)</label>
+            <input type="number" id="token-price-sim" value="3.30" step="0.10" min="0.10" oninput="updateNodeYield()">
+          </div>
+          <div class="calc-field">
+            <label for="power-cost-sim">Electricity Cost ($ / kWh)</label>
+            <input type="number" id="power-cost-sim" value="0.08" step="0.01" min="0.01" oninput="updateNodeYield()">
+          </div>
+        </div>
+
+        <div class="calc-outputs">
+          <div class="out-metric-row">
+            <span class="out-metric-lbl">Daily Token Emission</span>
+            <span class="out-metric-val accent" id="yield-tokens-day">640.80 $33RD</span>
+          </div>
+          <div class="out-metric-row">
+            <span class="out-metric-lbl">Gross Monthly Revenue</span>
+            <span class="out-metric-val" id="yield-usd-month">$63,439.20</span>
+          </div>
+          <div class="out-metric-row">
+            <span class="out-metric-lbl">Monthly Electricity Cost</span>
+            <span class="out-metric-val" id="yield-power-month">-$322.56</span>
+          </div>
+          <div class="out-metric-row">
+            <span class="out-metric-lbl">Net Estimated APY</span>
+            <span class="out-metric-val green" id="yield-net-apy">91.8%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const TIER_DATA = {
+      tier1: { tokensPerDay: 18.4, stake: 1000, powerWatts: 450 },
+      tier2: { tokensPerDay: 94.2, stake: 5000, powerWatts: 1600 },
+      tier3: { tokensPerDay: 640.8, stake: 25000, powerWatts: 5600 },
+      tier4: { tokensPerDay: 2680.0, stake: 100000, powerWatts: 35000 }
+    };
+
+    function updateNodeYield() {
+      const tierKey = document.getElementById('calc-gpu').value;
+      const price = parseFloat(document.getElementById('token-price-sim').value) || 3.30;
+      const powerRate = parseFloat(document.getElementById('power-cost-sim').value) || 0.08;
+      const tier = TIER_DATA[tierKey];
+
+      const dailyTokens = tier.tokensPerDay;
+      const monthlyTokens = dailyTokens * 30;
+      const grossMonthUsd = monthlyTokens * price;
+
+      // Electricity: (watts * 24 * 30) / 1000 * rate
+      const kwhMonth = (tier.powerWatts * 24 * 30) / 1000;
+      const powerCostMonth = kwhMonth * powerRate;
+
+      const netMonthUsd = grossMonthUsd - powerCostMonth;
+      const netYearUsd = netMonthUsd * 12;
+      const stakeValueUsd = tier.stake * price;
+      const netApy = ((netYearUsd / stakeValueUsd) * 100).toFixed(1);
+
+      document.getElementById('yield-tokens-day').innerText = dailyTokens.toFixed(2) + ' $33RD';
+      document.getElementById('yield-usd-month').innerText = '$' + grossMonthUsd.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+      document.getElementById('yield-power-month').innerText = '-$' + powerCostMonth.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+      document.getElementById('yield-net-apy').innerText = netApy + '%';
+    }
+    updateNodeYield();
+  </script>
+
+  <footer class="foot">
+    <div class="foot__marquee">
+      0/1 Singularity Protocol // SOLANA INCINERATOR VERIFIED // ZERO-KNOWLEDGE PROOF ANCHOR // 0/1 Singularity Protocol // SOLANA INCINERATOR VERIFIED //
+    </div>
+    <div class="foot__grid">
+      <div>&copy; 2026 Singularity Protocol. THE SINGULARITY PROTOCOL. ALL RIGHTS RESERVED.</div>
+      <div>OFFICIAL DOMAIN: singularity-arc.vercel.app &bull; SOLANA INCINERATOR LP LOCKED</div>
+      <a href="#top" class="foot__top" id="back-to-top">START OVER &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- FAST SNAPPY LENIS SCRIPT & TELEMETRY PROGRESS -->
+  <script>
+    const lenis = new Lenis({
+      lerp: 0.14,
+      wheelMultiplier: 1.15,
+      touchMultiplier: 1.5,
+      smoothWheel: true
+    });
+
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+
+    // Scroll progress & telemetry rail updates
+    lenis.on('scroll', (e) => {
+      const scrollTotal = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollTotal > 0 ? (e.scroll / scrollTotal) * 100 : 0;
+      
+      const bar = document.getElementById('scroll-progress-line');
+      if (bar) bar.style.width = progress + '%';
+
+      const pct = document.getElementById('telemetry-scroll-pct');
+      if (pct) pct.innerText = Math.round(progress).toString().padStart(2, '0') + '%';
+
+      const thumb = document.getElementById('sbar-thumb');
+      if (thumb) {
+        const thumbMax = window.innerHeight - 80;
+        thumb.style.transform = `translateY(${(progress / 100) * thumbMax}px)`;
+      }
+    });
+
+    document.getElementById('back-to-top')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      lenis.scrollTo(0, { duration: 0.8 });
+    });
+
+    // GLITCH SCRAMBLE EFFECT
+    const GLYPHS = "01010101_//<>[]!#$*+=-";
+    class GlitchScramble {
+      constructor(el) {
+        this.el = el;
+        this.original = el.innerText;
+        this.isGlitching = false;
+        this.animId = null;
+      }
+      scramble(speed = 4.0) {
+        if (this.isGlitching) return;
+        this.isGlitching = true;
+        const target = this.original;
+        const len = target.length;
+        const start = performance.now();
+        const duration = Math.min(600, Math.max(250, len * 20));
+
+        const tick = (now) => {
+          const elapsed = now - start;
+          const progress = Math.min(1, elapsed / duration);
+          const revealedCount = Math.floor(progress * len);
+          let result = '';
+          for (let i = 0; i < len; i++) {
+            const ch = target[i];
+            if (ch === ' ' || ch === '\n' || ch === '\t') {
+              result += ch;
+            } else if (i < revealedCount) {
+              result += ch;
+            } else {
+              result += GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+            }
+          }
+          this.el.innerText = result;
+          if (progress < 1) {
+            this.animId = requestAnimationFrame(tick);
+          } else {
+            this.el.innerText = target;
+            this.isGlitching = false;
+          }
+        };
+        this.animId = requestAnimationFrame(tick);
+      }
+    }
+    document.querySelectorAll('[data-glitch]').forEach(el => {
+      const g = new GlitchScramble(el);
+      el.addEventListener('mouseenter', () => g.scramble(3.5));
+    });
+  </script>
+</body>
+</html>
