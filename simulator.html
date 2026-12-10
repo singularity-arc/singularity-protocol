@@ -878,7 +878,7 @@
       .ed-headline { font-size: 28px !important; }
     }
   </style>
-<style>.research-notice{position:relative;z-index:10;text-align:center;padding:8px 12px;background:#21191e;color:#f1cacc;font:11px/1.5 monospace}.hero__line{font-size:clamp(2rem,10vw,10rem)}</style><link rel="stylesheet" href="/assets/quorum-lab.css"></head>
+<style>.research-notice{position:relative;z-index:10;text-align:center;padding:8px 12px;background:#21191e;color:#f1cacc;font:11px/1.5 monospace}.hero__line{font-size:clamp(2rem,10vw,10rem)}</style><link rel="stylesheet" href="/assets/quorum-lab.css"><link rel="stylesheet" href="/assets/checkpoint-recovery.css"></head>
 <body>
 
     <!-- TOP-EDGE SCROLL TELEMETRY PROGRESS LINE -->
@@ -966,6 +966,7 @@
             <div class="control-group-actions">
                 <a class="ql-tag" href="#quorum-lab">Quorum Lab ↓</a>
                 <a class="ql-tag" href="#redundant-compute">Redundant Compute ↓</a>
+                <a class="ql-tag" href="#checkpoint-recovery">Checkpoint Recovery ↓</a>
                 <button type="button" id="btn-inject-fault" class="btn-brutal btn-brutal-red" data-glitch data-glitch-text="[ INJECT BYZANTINE FAULT ]">
                     [ INJECT BYZANTINE FAULT ]
                 </button>
@@ -1036,6 +1037,34 @@
                 <div><dt>Result</dt><dd data-compute-result="decision">—</dd></div>
             </dl>
             <p class="ql-notes">Costs and runtimes are illustrative. Parallel latency uses the slower of the first two workers, plus Worker C’s time if needed. A match means two identical outputs, so a shared error can still pass.</p>
+        </section>
+
+        <section id="checkpoint-recovery" aria-labelledby="checkpoint-recovery-title">
+            <div class="ql-heading">
+                <div><h2 id="checkpoint-recovery-title">Checkpoint Recovery Lab</h2><p>Take a worker offline mid-job and compare how a replacement finishes the work.</p></div>
+                <span class="ql-tag">Simulator</span>
+            </div>
+            <div class="recovery-controls">
+                <label for="recovery-failure">Worker fails after step <output for="recovery-failure" data-recovery="failure">73</output>
+                    <input id="recovery-failure" type="range" min="0" max="99" value="73">
+                </label>
+                <label><input type="checkbox"> Inject a mismatch in the latest checkpoint</label>
+            </div>
+            <div class="recovery-track" aria-hidden="true"></div>
+            <div class="recovery-scale" aria-hidden="true"><span>0</span><span>20</span><span>40</span><span>60</span><span>80</span><span>100</span></div>
+            <p class="ql-notes">Green shows saved work. Orange shows work the failed worker completed that must be repeated.</p>
+            <p data-recovery="checkpoint" role="status"></p>
+            <div class="recovery-results" tabindex="0" aria-label="Recovery comparison"><table>
+                <thead><tr><th scope="col">After failure</th><th scope="col">Resume</th><th scope="col">Restart</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">Steps to finish</th><td data-recovery="resume-steps"></td><td data-recovery="restart-steps"></td></tr>
+                    <tr><th scope="row">Steps repeated</th><td data-recovery="resume-repeat"></td><td data-recovery="restart-repeat"></td></tr>
+                    <tr><th scope="row">Time to finish</th><td data-recovery="resume-time"></td><td data-recovery="restart-time"></td></tr>
+                    <tr><th scope="row">Recovery cost</th><td data-recovery="resume-cost"></td><td data-recovery="restart-cost"></td></tr>
+                </tbody>
+            </table></div>
+            <p data-recovery="saved"></p>
+            <p class="ql-notes">This model saves a checkpoint every 20 steps. A mismatch invalidates the latest checkpoint. Each replacement step costs $0.02 and takes 0.1 s. The comparison starts at failure and excludes checkpoint and transfer overhead.</p>
         </section>
 
         <!-- FULL-SCREEN POINCARÉ DISK SIMULATOR ARENA -->
@@ -2551,5 +2580,6 @@
 <script type="module" src="/assets/arc-wallet.js"></script>
 <script type="module" src="/assets/quorum-lab.mjs"></script>
 <script type="module" src="/assets/redundant-compute.mjs"></script>
+<script type="module" src="/assets/checkpoint-recovery.mjs"></script>
 </body>
 </html>
