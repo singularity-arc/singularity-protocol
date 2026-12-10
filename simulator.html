@@ -878,7 +878,7 @@
       .ed-headline { font-size: 28px !important; }
     }
   </style>
-<style>.research-notice{position:relative;z-index:10;text-align:center;padding:8px 12px;background:#21191e;color:#f1cacc;font:11px/1.5 monospace}.hero__line{font-size:clamp(2rem,10vw,10rem)}</style><link rel="stylesheet" href="/assets/quorum-lab.css"><link rel="stylesheet" href="/assets/checkpoint-recovery.css"></head>
+<style>.research-notice{position:relative;z-index:10;text-align:center;padding:8px 12px;background:#21191e;color:#f1cacc;font:11px/1.5 monospace}.hero__line{font-size:clamp(2rem,10vw,10rem)}</style><link rel="stylesheet" href="/assets/quorum-lab.css"><link rel="stylesheet" href="/assets/checkpoint-recovery.css"><link rel="stylesheet" href="/assets/execution-replay.css"></head>
 <body>
 
     <!-- TOP-EDGE SCROLL TELEMETRY PROGRESS LINE -->
@@ -966,6 +966,7 @@
             <div class="control-group-actions">
                 <a class="ql-tag" href="#quorum-lab">Quorum Lab ↓</a>
                 <a class="ql-tag" href="#redundant-compute">Redundant Compute ↓</a>
+                <a class="ql-tag" href="#execution-replay">Execution Replay ↓</a>
                 <a class="ql-tag" href="#checkpoint-recovery">Checkpoint Recovery ↓</a>
                 <button type="button" id="btn-inject-fault" class="btn-brutal btn-brutal-red" data-glitch data-glitch-text="[ INJECT BYZANTINE FAULT ]">
                     [ INJECT BYZANTINE FAULT ]
@@ -1037,6 +1038,24 @@
                 <div><dt>Result</dt><dd data-compute-result="decision">—</dd></div>
             </dl>
             <p class="ql-notes">Costs and runtimes are illustrative. Parallel latency uses the slower of the first two workers, plus Worker C’s time if needed. A match means two identical outputs, so a shared error can still pass.</p>
+        </section>
+
+        <section id="execution-replay" aria-labelledby="execution-replay-title">
+            <div class="ql-heading">
+                <div><h2 id="execution-replay-title">Execution Replay</h2><p>Inspect worker outputs, decision events, and modeled payouts from a Redundant Compute run.</p></div>
+                <span class="ql-tag">Simulator</span>
+            </div>
+            <p data-replay-status role="status">Run a job in <a href="#redundant-compute">Redundant Compute</a> or open a receipt to begin.</p>
+            <div data-replay-details hidden>
+                <label>Timeline <input type="range" min="0" max="0" value="0" data-replay-slider></label>
+                <div class="execution-events" data-replay-events aria-label="Execution events"></div>
+                <p data-replay-event aria-live="polite"></p>
+                <ul data-replay-workers aria-label="Worker outputs and payouts"></ul>
+            </div>
+            <div class="execution-actions">
+                <button type="button" data-replay-export disabled>Download receipt</button>
+                <label>Open receipt <input type="file" accept=".json,application/json" data-replay-import></label>
+            </div>
         </section>
 
         <section id="checkpoint-recovery" aria-labelledby="checkpoint-recovery-title">
