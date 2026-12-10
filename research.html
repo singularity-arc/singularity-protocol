@@ -851,7 +851,7 @@
           <div class="b-col">
             <span class="b-idx">02 // STAKE BOND</span>
             <span class="b-label">VALIDATOR STAKE BOND</span>
-            <span class="b-val accent">25,000 ARC units (S_min)</span>
+            <span class="b-val accent">25,000 simulated ARC (S_min)</span>
           </div>
           <div class="b-col">
             <span class="b-idx">03 // FEE BURN</span>
@@ -861,7 +861,7 @@
           <div class="b-col">
             <span class="b-idx">04 // HARD CAP</span>
             <span class="b-label">IMMUTABLE TOKEN HARD CAP</span>
-            <span class="b-val green">33,333,333 ARC units</span>
+            <span class="b-val green">33,333,333 simulated ARC</span>
           </div>
         </div>
       </div>
@@ -1223,7 +1223,7 @@
         <div>
           <h2 class="sec-title">Open Research Grants &amp; Request for Proposals (RFP)</h2>
           <p class="sec-summary">
-            Singularity Protocol awards nondilutive research grants in ARC units tokens to university faculty, independent cryptographers, and distributed systems engineers solving critical DePIN bottlenecks.
+            Singularity Protocol awards nondilutive research grants in simulated ARC tokens to university faculty, independent cryptographers, and distributed systems engineers solving critical DePIN bottlenecks.
           </p>
         </div>
       </div>
@@ -1239,7 +1239,7 @@
             </p>
           </div>
           <ul class="cell-spec-list">
-            <li><span>Grant Pool:</span> <strong>75,000 ARC units</strong></li>
+            <li><span>Grant Pool:</span> <strong>75,000 simulated ARC</strong></li>
             <li><span>Timeline:</span> <strong>6 Months</strong></li>
             <li><span>Deliverable:</span> <strong>Rust Crate + Academic Paper</strong></li>
           </ul>
@@ -1254,7 +1254,7 @@
             </p>
           </div>
           <ul class="cell-spec-list">
-            <li><span>Grant Pool:</span> <strong>100,000 ARC units</strong></li>
+            <li><span>Grant Pool:</span> <strong>100,000 simulated ARC</strong></li>
             <li><span>Timeline:</span> <strong>9 Months</strong></li>
             <li><span>Deliverable:</span> <strong>CUDA / HIP Kernel + Benchmarks</strong></li>
           </ul>
@@ -1269,7 +1269,7 @@
             </p>
           </div>
           <ul class="cell-spec-list">
-            <li><span>Grant Pool:</span> <strong>50,000 ARC units</strong></li>
+            <li><span>Grant Pool:</span> <strong>50,000 simulated ARC</strong></li>
             <li><span>Timeline:</span> <strong>4 Months</strong></li>
             <li><span>Deliverable:</span> <strong>Anchor Program + Audit Report</strong></li>
           </ul>
@@ -1390,5 +1390,14 @@
       el.addEventListener('mouseenter', () => g.scramble(3.5));
     });
   </script>
+<link rel="stylesheet" href="/assets/arc-wallet.css">
+<button id="arc-wallet-open" type="button">Connect wallet</button>
+<dialog id="arc-wallet" aria-labelledby="arc-wallet-title"><h2 id="arc-wallet-title">Solana wallet · ARC</h2>
+<p>ARC mint reference <a href="https://explorer.solana.com/address/B7hdpigsryz4oFq963EaWZXDBxcitNGJ3cj7ECn9parc" target="_blank" rel="noopener noreferrer">B7hdpigsryz4oFq963EaWZXDBxcitNGJ3cj7ECn9parc</a></p>
+<p>Staking, rewards and yield figures on this site are simulated.</p>
+<div data-wallets></div><p data-wallet-status role="status"></p>
+<button data-disconnect type="button" hidden>Disconnect</button>
+<form method="dialog"><button>Close</button></form></dialog>
+<script type="module" src="/assets/arc-wallet.js"></script>
 </body>
 </html>

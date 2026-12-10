@@ -1033,7 +1033,7 @@
                         </tr>
                         <tr>
                             <td>Collateral Stake</td>
-                            <td id="insp-stake">500,000 ARC units</td>
+                            <td id="insp-stake">500,000 simulated ARC</td>
                         </tr>
                         <tr>
                             <td>Invariant Drift</td>
@@ -2281,7 +2281,7 @@
             inspName.textContent = `${node.name} (ID: ${node.id})`;
             inspTier.textContent = node.tierName;
             inspTee.textContent = node.teeName;
-            inspStake.textContent = `${node.stake.toLocaleString()} ARC units`;
+            inspStake.textContent = `${node.stake.toLocaleString()} simulated ARC`;
 
             if (node.state === 'honest') {
                 inspDrift.textContent = 'Δε = 0.00 INT8';
@@ -2433,9 +2433,9 @@
             } else if (c === 'nodes') {
                 appendTermLine('ACTIVE VALIDATOR HIERARCHY (Poincaré Hyperbolic Disk):', 'log-highlight');
                 appendTermLine('  Tier 0 (Root)  : Apex Singularity (Mark #06 Needled Singularity)');
-                appendTermLine('  Tier 1 (Coord) : 8x H100 SXM5 Coordinators &bull; NVIDIA Hopper CC &bull; 500k ARC units');
-                appendTermLine('  Tier 2 (Hubs)  : 16x B200 NVL Reduction Hubs &bull; Intel TDX 2.0 &bull; 250k ARC units');
-                appendTermLine('  Tier 3 (Edge)  : 40x RTX 4090 Distributed Edge &bull; AMD SEV-SNP &bull; 50k ARC units');
+                appendTermLine('  Tier 1 (Coord) : 8x H100 SXM5 Coordinators &bull; NVIDIA Hopper CC &bull; 500k simulated ARC');
+                appendTermLine('  Tier 2 (Hubs)  : 16x B200 NVL Reduction Hubs &bull; Intel TDX 2.0 &bull; 250k simulated ARC');
+                appendTermLine('  Tier 3 (Edge)  : 40x RTX 4090 Distributed Edge &bull; AMD SEV-SNP &bull; 50k simulated ARC');
             } else if (c === 'bench') {
                 appendTermLine('[BENCH] Executing CAP-FFN LLaMA-3-8B PoI kernel challenge...', 'log-dim');
                 setTimeout(() => {
@@ -2459,8 +2459,8 @@
                 }
             } else if (c === 'tokenomics') {
                 appendTermLine('TOKENOMICS & EMISSION PARAMETERS:', 'log-highlight');
-                appendTermLine('  Hard Supply Cap : 33,000,000 ARC units');
-                appendTermLine('  Genesis Epoch   : Epoch 0 &bull; 0.7135 ARC units / block');
+                appendTermLine('  Hard Supply Cap : 33,000,000 simulated ARC');
+                appendTermLine('  Genesis Epoch   : Epoch 0 &bull; 0.7135 simulated ARC / block');
                 appendTermLine('  Buyback-Burn    : 10% commercial revenue routed to market buyback crank');
                 appendTermLine('  Canary Staking  : Slashing penalty enforced via on-chain contract');
             } else if (c === 'clear') {
@@ -2477,5 +2477,14 @@
             executeCliCommand(val);
         }
     </script>
+<link rel="stylesheet" href="/assets/arc-wallet.css">
+<button id="arc-wallet-open" type="button">Connect wallet</button>
+<dialog id="arc-wallet" aria-labelledby="arc-wallet-title"><h2 id="arc-wallet-title">Solana wallet · ARC</h2>
+<p>ARC mint reference <a href="https://explorer.solana.com/address/B7hdpigsryz4oFq963EaWZXDBxcitNGJ3cj7ECn9parc" target="_blank" rel="noopener noreferrer">B7hdpigsryz4oFq963EaWZXDBxcitNGJ3cj7ECn9parc</a></p>
+<p>Staking, rewards and yield figures on this site are simulated.</p>
+<div data-wallets></div><p data-wallet-status role="status"></p>
+<button data-disconnect type="button" hidden>Disconnect</button>
+<form method="dialog"><button>Close</button></form></dialog>
+<script type="module" src="/assets/arc-wallet.js"></script>
 </body>
 </html>

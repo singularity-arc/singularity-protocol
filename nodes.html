@@ -827,7 +827,7 @@
           <div class="b-col">
             <span class="b-idx">02 // STAKE BOND</span>
             <span class="b-label">VALIDATOR STAKE BOND</span>
-            <span class="b-val accent">25,000 ARC units (TIER 3)</span>
+            <span class="b-val accent">25,000 simulated ARC (TIER 3)</span>
           </div>
           <div class="b-col">
             <span class="b-idx">03 // FEE BURN</span>
@@ -837,7 +837,7 @@
           <div class="b-col">
             <span class="b-idx">04 // HARD CAP</span>
             <span class="b-label">IMMUTABLE TOKEN HARD CAP</span>
-            <span class="b-val green">33,333,333 ARC units</span>
+            <span class="b-val green">33,333,333 simulated ARC</span>
           </div>
         </div>
       </div>
@@ -875,7 +875,7 @@
             <li><span>Peak Bandwidth:</span> <strong>1.008 TB/s</strong></li>
             <li><span>Thermal TDP:</span> <strong>450W Max</strong></li>
             <li><span>Host Interconnect:</span> <strong>PCIe Gen4 x16</strong></li>
-            <li><span>Required Stake:</span> <strong>1,000 ARC units</strong></li>
+            <li><span>Required Stake:</span> <strong>1,000 simulated ARC</strong></li>
             <li><span>PoI Multiplier:</span> <strong>1.0x Base Weight</strong></li>
           </ul>
         </div>
@@ -895,7 +895,7 @@
             <li><span>Peak Bandwidth:</span> <strong>2.039 TB/s</strong></li>
             <li><span>Thermal TDP:</span> <strong>1,600W Enclosure</strong></li>
             <li><span>Host Interconnect:</span> <strong>NVLink 600 GB/s</strong></li>
-            <li><span>Required Stake:</span> <strong>5,000 ARC units</strong></li>
+            <li><span>Required Stake:</span> <strong>5,000 simulated ARC</strong></li>
             <li><span>PoI Multiplier:</span> <strong>2.8x Weight</strong></li>
           </ul>
         </div>
@@ -915,7 +915,7 @@
             <li><span>Peak Bandwidth:</span> <strong>3.35 TB/s per GPU</strong></li>
             <li><span>Thermal TDP:</span> <strong>5,600W SXM Tray</strong></li>
             <li><span>Host Interconnect:</span> <strong>NVLink 900 GB/s</strong></li>
-            <li><span>Required Stake:</span> <strong>25,000 ARC units</strong></li>
+            <li><span>Required Stake:</span> <strong>25,000 simulated ARC</strong></li>
             <li><span>PoI Multiplier:</span> <strong>8.5x Weight</strong></li>
           </ul>
         </div>
@@ -935,7 +935,7 @@
             <li><span>Peak Bandwidth:</span> <strong>8.0 TB/s per GPU</strong></li>
             <li><span>Thermal TDP:</span> <strong>35 kW Liquid Cooled</strong></li>
             <li><span>Host Interconnect:</span> <strong>NVLink 1.8 TB/s</strong></li>
-            <li><span>Required Stake:</span> <strong>100,000 ARC units</strong></li>
+            <li><span>Required Stake:</span> <strong>100,000 simulated ARC</strong></li>
             <li><span>PoI Multiplier:</span> <strong>32.0x Weight</strong></li>
           </ul>
         </div>
@@ -964,7 +964,7 @@
               <td>1,008 GB/s</td>
               <td>500 Mbps Synchronous</td>
               <td>Intel SGX v2 / User Enclave</td>
-              <td>1,000 ARC units</td>
+              <td>1,000 simulated ARC</td>
               <td>99.90% Uptime</td>
             </tr>
             <tr>
@@ -974,7 +974,7 @@
               <td>2,039 GB/s per GPU</td>
               <td>10 Gbps SFP+ Fiber</td>
               <td>AMD SEV-SNP (Gen 3 EPYC)</td>
-              <td>5,000 ARC units</td>
+              <td>5,000 simulated ARC</td>
               <td>99.95% Uptime</td>
             </tr>
             <tr>
@@ -984,7 +984,7 @@
               <td>3,350 GB/s per GPU</td>
               <td>400 Gbps InfiniBand NDR</td>
               <td>NVIDIA Hopper CC + Intel TDX</td>
-              <td>25,000 ARC units</td>
+              <td>25,000 simulated ARC</td>
               <td>99.99% Uptime</td>
             </tr>
             <tr>
@@ -994,7 +994,7 @@
               <td>8,000 GB/s per GPU</td>
               <td>800 Gbps Dark Fiber Fabric</td>
               <td>Dual-Root SEV-SNP + TDX + CC</td>
-              <td>100,000 ARC units</td>
+              <td>100,000 simulated ARC</td>
               <td>99.999% Uptime</td>
             </tr>
           </tbody>
@@ -1131,7 +1131,7 @@
           <span>SOLANA ANCHOR CLI</span>
         </div>
         <div class="ed-code-content">
-<span class="cmd-comment"># Deposit minimum required ARC units tokens into validator stake account</span>
+<span class="cmd-comment"># Deposit minimum required simulated ARC tokens into validator stake account</span>
 <span class="cmd-prompt">$</span>canary-node stake <span class="cmd-flag">--keypair</span> <span class="cmd-val">~/.33rd/validator-identity.json</span> \
     <span class="cmd-flag">--amount</span> <span class="cmd-val">25000</span> \
     <span class="cmd-flag">--tier</span> <span class="cmd-val">h100</span> \
@@ -1391,14 +1391,14 @@ WantedBy=multi-user.target
           <div class="calc-field">
             <label for="calc-gpu">Select Hardware Architecture</label>
             <select id="calc-gpu" onchange="updateNodeYield()">
-              <option value="tier1">Tier 1: 1x RTX 4090 24GB (450W, 1,000 ARC units Stake)</option>
-              <option value="tier2">Tier 2: 4x A100 80GB SXM4 (1,600W, 5,000 ARC units Stake)</option>
-              <option value="tier3" selected>Tier 3: 8x H100 80GB SXM5 (5,600W, 25,000 ARC units Stake)</option>
-              <option value="tier4">Tier 4: 32x H100 Datacenter Pod (35kW, 100,000 ARC units Stake)</option>
+              <option value="tier1">Tier 1: 1x RTX 4090 24GB (450W, 1,000 simulated ARC Stake)</option>
+              <option value="tier2">Tier 2: 4x A100 80GB SXM4 (1,600W, 5,000 simulated ARC Stake)</option>
+              <option value="tier3" selected>Tier 3: 8x H100 80GB SXM5 (5,600W, 25,000 simulated ARC Stake)</option>
+              <option value="tier4">Tier 4: 32x H100 Datacenter Pod (35kW, 100,000 simulated ARC Stake)</option>
             </select>
           </div>
           <div class="calc-field">
-            <label for="token-price-sim">Simulated Token Price (ARC units / USD)</label>
+            <label for="token-price-sim">Simulated Token Price (simulated ARC / USD)</label>
             <input type="number" id="token-price-sim" value="3.30" step="0.10" min="0.10" oninput="updateNodeYield()">
           </div>
           <div class="calc-field">
@@ -1410,7 +1410,7 @@ WantedBy=multi-user.target
         <div class="calc-outputs">
           <div class="out-metric-row">
             <span class="out-metric-lbl">Daily Token Emission</span>
-            <span class="out-metric-val accent" id="yield-tokens-day">640.80 ARC units</span>
+            <span class="out-metric-val accent" id="yield-tokens-day">640.80 simulated ARC</span>
           </div>
           <div class="out-metric-row">
             <span class="out-metric-lbl">Gross Monthly Revenue</span>
@@ -1456,7 +1456,7 @@ WantedBy=multi-user.target
       const stakeValueUsd = tier.stake * price;
       const netApy = ((netYearUsd / stakeValueUsd) * 100).toFixed(1);
 
-      document.getElementById('yield-tokens-day').innerText = dailyTokens.toFixed(2) + ' ARC units';
+      document.getElementById('yield-tokens-day').innerText = dailyTokens.toFixed(2) + ' simulated ARC';
       document.getElementById('yield-usd-month').innerText = '$' + grossMonthUsd.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
       document.getElementById('yield-power-month').innerText = '-$' + powerCostMonth.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
       document.getElementById('yield-net-apy').innerText = netApy + '%';
@@ -1561,5 +1561,14 @@ WantedBy=multi-user.target
       el.addEventListener('mouseenter', () => g.scramble(3.5));
     });
   </script>
+<link rel="stylesheet" href="/assets/arc-wallet.css">
+<button id="arc-wallet-open" type="button">Connect wallet</button>
+<dialog id="arc-wallet" aria-labelledby="arc-wallet-title"><h2 id="arc-wallet-title">Solana wallet · ARC</h2>
+<p>ARC mint reference <a href="https://explorer.solana.com/address/B7hdpigsryz4oFq963EaWZXDBxcitNGJ3cj7ECn9parc" target="_blank" rel="noopener noreferrer">B7hdpigsryz4oFq963EaWZXDBxcitNGJ3cj7ECn9parc</a></p>
+<p>Staking, rewards and yield figures on this site are simulated.</p>
+<div data-wallets></div><p data-wallet-status role="status"></p>
+<button data-disconnect type="button" hidden>Disconnect</button>
+<form method="dialog"><button>Close</button></form></dialog>
+<script type="module" src="/assets/arc-wallet.js"></script>
 </body>
 </html>

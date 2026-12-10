@@ -2096,7 +2096,7 @@
                 <div class="pair-card__stat-lbl">Memory Bandwidth</div>
               </div>
               <div>
-                <div class="pair-card__stat-val">25,000 ARC units</div>
+                <div class="pair-card__stat-val">25,000 simulated ARC</div>
                 <div class="pair-card__stat-lbl">Min Node Bond</div>
               </div>
             </div>
@@ -2396,7 +2396,7 @@
             </div>
             <div class="spec-row">
               <span class="spec-key">HARD CAP TOKEN SUPPLY</span>
-              <span class="spec-val crimson">33,333,333 ARC units</span>
+              <span class="spec-val crimson">33,333,333 simulated ARC</span>
             </div>
             <div class="spec-row">
               <span class="spec-key">LP LIQUIDITY STATUS</span>
@@ -2408,7 +2408,7 @@
             </div>
             <div class="spec-row">
               <span class="spec-key">MINIMUM NODE STAKE</span>
-              <span class="spec-val">25,000 ARC units</span>
+              <span class="spec-val">25,000 simulated ARC</span>
             </div>
             <div class="spec-row">
               <span class="spec-key">BYZANTINE QUORUM SIZE</span>
@@ -3250,5 +3250,14 @@
       el.addEventListener('mouseenter', () => inst.scramble(3.5));
     });
   </script>
+<link rel="stylesheet" href="/assets/arc-wallet.css">
+<button id="arc-wallet-open" type="button">Connect wallet</button>
+<dialog id="arc-wallet" aria-labelledby="arc-wallet-title"><h2 id="arc-wallet-title">Solana wallet · ARC</h2>
+<p>ARC mint reference <a href="https://explorer.solana.com/address/B7hdpigsryz4oFq963EaWZXDBxcitNGJ3cj7ECn9parc" target="_blank" rel="noopener noreferrer">B7hdpigsryz4oFq963EaWZXDBxcitNGJ3cj7ECn9parc</a></p>
+<p>Staking, rewards and yield figures on this site are simulated.</p>
+<div data-wallets></div><p data-wallet-status role="status"></p>
+<button data-disconnect type="button" hidden>Disconnect</button>
+<form method="dialog"><button>Close</button></form></dialog>
+<script type="module" src="/assets/arc-wallet.js"></script>
 </body>
 </html>

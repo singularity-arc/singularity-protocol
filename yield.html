@@ -862,11 +862,11 @@
         <div class="ed-telemetry-strip">
             <div class="ed-telemetry-cell">
                 <span class="ed-telemetry-label">Canonical Hard Cap</span>
-                <span class="ed-telemetry-value">33,333,333 ARC units</span>
+                <span class="ed-telemetry-value">33,333,333 simulated ARC</span>
             </div>
             <div class="ed-telemetry-cell">
                 <span class="ed-telemetry-label">Compute Subsidy Pool</span>
-                <span class="ed-telemetry-value">15,000,000 ARC units</span>
+                <span class="ed-telemetry-value">15,000,000 simulated ARC</span>
             </div>
             <div class="ed-telemetry-cell">
                 <span class="ed-telemetry-label">Epoch Slot Cadence</span>
@@ -874,7 +874,7 @@
             </div>
             <div class="ed-telemetry-cell">
                 <span class="ed-telemetry-label">Minimum Validator Bond</span>
-                <span class="ed-telemetry-value accent">25,000 ARC units</span>
+                <span class="ed-telemetry-value accent">25,000 simulated ARC</span>
             </div>
             <div class="ed-telemetry-cell">
                 <span class="ed-telemetry-label">Protocol Fee Routing</span>
@@ -927,14 +927,14 @@
 
                     <div class="ed-sim-field">
                         <div class="ed-sim-field-header">
-                            <span>Bonded Collateral (ARC units)</span>
-                            <span class="ed-sim-field-val" id="sim-stake-val">100,000 ARC units</span>
+                            <span>Bonded Collateral (simulated ARC)</span>
+                            <span class="ed-sim-field-val" id="sim-stake-val">100,000 simulated ARC</span>
                         </div>
                         <input type="range" id="sim-stake" class="ed-sim-slider" min="25000" max="1000000" step="5000" value="100000" oninput="calculateValidatorYield()">
                         <div class="ed-sim-slider-meta">
                             <span>Min: 25k / Node</span>
-                            <span>500,000 ARC units</span>
-                            <span>1,000,000 ARC units</span>
+                            <span>500,000 simulated ARC</span>
+                            <span>1,000,000 simulated ARC</span>
                         </div>
                     </div>
 
@@ -957,23 +957,23 @@
                             <span class="ed-sim-field-val">BASE SUBSIDY</span>
                         </div>
                         <select id="sim-era" class="ed-sim-select" onchange="calculateValidatorYield()">
-                            <option value="1" selected>Era 1 (Years 1&ndash;4) &bull; 5,136.98 ARC units / day (0.7135 / block)</option>
-                            <option value="2">Era 2 (Years 5&ndash;8) &bull; 2,568.49 ARC units / day (0.3567 / block)</option>
-                            <option value="3">Era 3 (Years 9&ndash;12) &bull; 1,284.25 ARC units / day (0.1784 / block)</option>
-                            <option value="4">Era 4 (Years 13&ndash;16) &bull; 642.12 ARC units / day (0.0892 / block)</option>
+                            <option value="1" selected>Era 1 (Years 1&ndash;4) &bull; 5,136.98 simulated ARC / day (0.7135 / block)</option>
+                            <option value="2">Era 2 (Years 5&ndash;8) &bull; 2,568.49 simulated ARC / day (0.3567 / block)</option>
+                            <option value="3">Era 3 (Years 9&ndash;12) &bull; 1,284.25 simulated ARC / day (0.1784 / block)</option>
+                            <option value="4">Era 4 (Years 13&ndash;16) &bull; 642.12 simulated ARC / day (0.0892 / block)</option>
                         </select>
                     </div>
 
                     <div class="ed-sim-field">
                         <div class="ed-sim-field-header">
                             <span>Daily Network Invoiced Fee Volume</span>
-                            <span class="ed-sim-field-val" id="sim-fees-val">65,000 ARC units / DAY</span>
+                            <span class="ed-sim-field-val" id="sim-fees-val">65,000 simulated ARC / DAY</span>
                         </div>
                         <input type="range" id="sim-fees" class="ed-sim-slider" min="10000" max="250000" step="5000" value="65000" oninput="calculateValidatorYield()">
                         <div class="ed-sim-slider-meta">
                             <span>10k (Bootstrap)</span>
                             <span>51,370 (Burn Floor)</span>
-                            <span>250,000 ARC units</span>
+                            <span>250,000 simulated ARC</span>
                         </div>
                     </div>
                 </div>
@@ -987,19 +987,19 @@
                         </div>
                         <div class="ed-sim-row">
                             <span class="ed-sim-row-label">PER-EPOCH PAYOUT (12s SLOT)</span>
-                            <span class="ed-sim-row-data" id="res-epoch">0.0162 ARC units</span>
+                            <span class="ed-sim-row-data" id="res-epoch">0.0162 simulated ARC</span>
                         </div>
                         <div class="ed-sim-row">
                             <span class="ed-sim-row-label">PROJECTED DAILY REWARDS</span>
-                            <span class="ed-sim-row-data" id="res-daily">116.82 ARC units</span>
+                            <span class="ed-sim-row-data" id="res-daily">116.82 simulated ARC</span>
                         </div>
                         <div class="ed-sim-row">
                             <span class="ed-sim-row-label">PROJECTED MONTHLY REWARDS (30D)</span>
-                            <span class="ed-sim-row-data" id="res-monthly">3,504.6 ARC units</span>
+                            <span class="ed-sim-row-data" id="res-monthly">3,504.6 simulated ARC</span>
                         </div>
                         <div class="ed-sim-row">
                             <span class="ed-sim-row-label">PROJECTED ANNUAL REWARDS (365D)</span>
-                            <span class="ed-sim-row-data" id="res-annual">42,639 ARC units</span>
+                            <span class="ed-sim-row-data" id="res-annual">42,639 simulated ARC</span>
                         </div>
                         <div class="ed-sim-row">
                             <span class="ed-sim-row-label">EFFECTIVE CLUSTER WEIGHT</span>
@@ -1011,7 +1011,7 @@
                         </div>
                         <div class="ed-sim-row">
                             <span class="ed-sim-row-label">INCINERATOR DAILY BURN (10%)</span>
-                            <span class="ed-sim-row-data" style="color:var(--laser-red);" id="res-burn-daily">6,500.0 ARC units</span>
+                            <span class="ed-sim-row-data" style="color:var(--laser-red);" id="res-burn-daily">6,500.0 simulated ARC</span>
                         </div>
                         <div class="ed-sim-row">
                             <span class="ed-sim-row-label">NETWORK MONETARY SUPPLY STATE</span>
@@ -1043,7 +1043,7 @@
                 </div>
                 <div class="ed-math-vars">
                     <div>
-                        <strong>R_{epoch}(i)</strong>: Cryptographic reward in ARC units credited to validator node $i$ for the committed 12.0s consensus slot.
+                        <strong>R_{epoch}(i)</strong>: Cryptographic reward in simulated ARC credited to validator node $i$ for the committed 12.0s consensus slot.
                     </div>
                     <div>
                         <strong>W_i</strong>: Hardware architecture weighting factor determined by verified accelerator memory bandwidth, VRAM capacity, and FP8 tensor throughput.
@@ -1058,7 +1058,7 @@
                         <strong>\mathcal{Y}_{pool}</strong>: Total epoch reward pool, comprising base scheduled emission ($\mathcal{E}_{\text{epoch}}$) plus 75% of incoming protocol inference fees.
                     </div>
                     <div>
-                        <strong>N</strong>: Total count of active stake-bonded validator nodes satisfying the 25,000 ARC units admission bond.
+                        <strong>N</strong>: Total count of active stake-bonded validator nodes satisfying the 25,000 simulated ARC admission bond.
                     </div>
                 </div>
             </div>
@@ -1126,20 +1126,20 @@
         </section>
 
         <!-- ==================================================================== -->
-        <!-- SECTION 02: 25,000 ARC units MINIMUM VALIDATOR STAKE BOND -->
+        <!-- SECTION 02: 25,000 simulated ARC MINIMUM VALIDATOR STAKE BOND -->
         <!-- ==================================================================== -->
         <section class="ed-section">
             <span class="ed-section-numeral">[ SECTION 02 // SECURITY &amp; COLLATERAL ]</span>
-            <h2 class="ed-section-title">25,000 ARC units MINIMUM VALIDATOR STAKE BOND</h2>
+            <h2 class="ed-section-title">25,000 simulated ARC MINIMUM VALIDATOR STAKE BOND</h2>
             <p class="ed-section-desc">
-                Hardware nodes must deposit a non-custodial collateral bond of 25,000 ARC units into the Solana Anchor Staking Program before receiving permission to join the active slot proposal committee.
+                Hardware nodes must deposit a non-custodial collateral bond of 25,000 simulated ARC into the Solana Anchor Staking Program before receiving permission to join the active slot proposal committee.
             </p>
 
             <div class="ed-split-grid">
                 <div class="ed-col">
                     <div class="ed-col-title">Sybil Resistance &amp; Capital Gate</div>
                     <p>
-                        A malicious adversary attempting to spoof virtual compute nodes faces a mandatory capital barrier of 25,000 ARC units per node identity. Across the standard $K=64$ node committee, controlling the minimum Byzantine threshold ($f \ge 22$) requires locking over 550,000 ARC units.
+                        A malicious adversary attempting to spoof virtual compute nodes faces a mandatory capital barrier of 25,000 simulated ARC per node identity. Across the standard $K=64$ node committee, controlling the minimum Byzantine threshold ($f \ge 22$) requires locking over 550,000 simulated ARC.
                     </p>
                     <p>
                         This capital barrier guarantees that the cost of executing an economic or Sybil attack strictly dwarfs the maximum potential extractable value of any single inference execution batch.
@@ -1148,7 +1148,7 @@
                 <div class="ed-col">
                     <div class="ed-col-title">Collateral Protection Against Gradient Corruption</div>
                     <p>
-                        Distributed model inference is vulnerable to Byzantine gradient poisoning and bit-flipping attacks. By holding 25,000 ARC units in bonded escrow per node, the protocol maintains a 100% slashable collateral pool against deliberate arithmetic tampering.
+                        Distributed model inference is vulnerable to Byzantine gradient poisoning and bit-flipping attacks. By holding 25,000 simulated ARC in bonded escrow per node, the protocol maintains a 100% slashable collateral pool against deliberate arithmetic tampering.
                     </p>
                     <p>
                         If a node injects malicious noise into model activations, its bond is immediately seized on-chain, eliminating the economic viability of tensor corruption attacks.
@@ -1189,7 +1189,7 @@
                     <div class="ed-timeline-step-num">PHASE 04 // DAY 7</div>
                     <div class="ed-timeline-title">Final Capital Release</div>
                     <div class="ed-timeline-desc">
-                        If zero cryptographic slashing events are recorded, the 25,000 ARC units principal is released to the operator's payout wallet.
+                        If zero cryptographic slashing events are recorded, the 25,000 simulated ARC principal is released to the operator's payout wallet.
                     </div>
                 </div>
             </div>
@@ -1270,7 +1270,7 @@
             <span class="ed-section-numeral">[ SECTION 04 // MATHEMATICAL PROOF ]</span>
             <h2 class="ed-section-title">DEFLATIONARY BURN FLOOR MECHANICS</h2>
             <p class="ed-section-desc">
-                Rigorous mathematical proof that the ARC units token transitions from disinflationary to strictly and permanently deflationary when network fee volume crosses the critical threshold.
+                Rigorous mathematical proof that the simulated ARC token transitions from disinflationary to strictly and permanently deflationary when network fee volume crosses the critical threshold.
             </p>
 
             <div class="ed-math-block">
@@ -1300,7 +1300,7 @@
                     $$\mathcal{B}_{\text{daily}} &gt; \mathcal{E}_{\text{daily}}(1) \iff 0.10 \times \mathcal{V}_{\text{fee}} &gt; 5,136.986 \iff \mathcal{V}_{\text{fee}} &gt; 51,369.86\text{ }33RD/\text{day}$$
                 </div>
                 <p style="font-family:var(--fd); font-size:14px; line-height:1.65; color:var(--slate);">
-                    <strong style="color:var(--white);">Q.E.D.</strong> When daily inference volume exceeds <strong style="color:var(--laser-red);">51,370 ARC units</strong>, the daily burn rate exceeds maximum theoretical emissions. Circulating supply permanently decreases with every subsequent model evaluation.
+                    <strong style="color:var(--white);">Q.E.D.</strong> When daily inference volume exceeds <strong style="color:var(--laser-red);">51,370 simulated ARC</strong>, the daily burn rate exceeds maximum theoretical emissions. Circulating supply permanently decreases with every subsequent model evaluation.
                 </p>
             </div>
 
@@ -1327,40 +1327,40 @@
                         <tr>
                             <td class="accent">Era 1</td>
                             <td>Years 1&ndash;4</td>
-                            <td>5,136.98 ARC units / day</td>
-                            <td class="accent">51,370 ARC units / day</td>
+                            <td>5,136.98 simulated ARC / day</td>
+                            <td class="accent">51,370 simulated ARC / day</td>
                             <td>1.0x (Baseline)</td>
                             <td>Bootstrapping &bull; Disinflationary Transition</td>
                         </tr>
                         <tr>
                             <td>Era 2</td>
                             <td>Years 5&ndash;8</td>
-                            <td>2,568.49 ARC units / day</td>
-                            <td class="accent">25,685 ARC units / day</td>
+                            <td>2,568.49 simulated ARC / day</td>
+                            <td class="accent">25,685 simulated ARC / day</td>
                             <td>2.0x Acceleration</td>
                             <td>Structural Scarcity &bull; Supply Contraction</td>
                         </tr>
                         <tr>
                             <td>Era 3</td>
                             <td>Years 9&ndash;12</td>
-                            <td>1,284.25 ARC units / day</td>
-                            <td class="accent">12,842 ARC units / day</td>
+                            <td>1,284.25 simulated ARC / day</td>
+                            <td class="accent">12,842 simulated ARC / day</td>
                             <td>4.0x Acceleration</td>
                             <td>Deep Deflationary Convergence</td>
                         </tr>
                         <tr>
                             <td>Era 4</td>
                             <td>Years 13&ndash;16</td>
-                            <td>642.12 ARC units / day</td>
-                            <td class="accent">6,421 ARC units / day</td>
+                            <td>642.12 simulated ARC / day</td>
+                            <td class="accent">6,421 simulated ARC / day</td>
                             <td>8.0x Acceleration</td>
                             <td>Asymptotic Supply Floor</td>
                         </tr>
                         <tr>
                             <td class="accent">Tail Era</td>
                             <td>Year 17+</td>
-                            <td>0.00 ARC units / day</td>
-                            <td class="accent">&gt; 0 ARC units / day</td>
+                            <td>0.00 simulated ARC / day</td>
+                            <td class="accent">&gt; 0 simulated ARC / day</td>
                             <td>Pure Deflation</td>
                             <td>100% Fee-Driven Ultra-Sound Supply</td>
                         </tr>
@@ -1395,7 +1395,7 @@
                         <tr>
                             <td class="accent">Equivocation &amp; Bit-Rot</td>
                             <td>Dual-Signed Slot Headers / Divergent State</td>
-                            <td class="accent">100% (25,000+ ARC units)</td>
+                            <td class="accent">100% (25,000+ simulated ARC)</td>
                             <td class="accent">50% Bounty to Challenger</td>
                             <td>50% Burned to Incinerator</td>
                             <td>Permanent Hardware Pubkey Revocation</td>
@@ -1403,31 +1403,31 @@
                         <tr>
                             <td class="accent">Failed Halo2-KZG Proof</td>
                             <td>Invalid Polynomial Evaluation Point</td>
-                            <td class="accent">25% (6,250 ARC units)</td>
-                            <td class="accent">5,000 ARC units Flat Bounty</td>
-                            <td>1,250 ARC units Burned</td>
+                            <td class="accent">25% (6,250 simulated ARC)</td>
+                            <td class="accent">5,000 simulated ARC Flat Bounty</td>
+                            <td>1,250 simulated ARC Burned</td>
                             <td>Epoch Disqualification &bull; Standby Queue</td>
                         </tr>
                         <tr>
                             <td>Invalid INT8 Tensor Output</td>
                             <td>CAP-FFN Arithmetic Mismatch Verification</td>
-                            <td>50% (12,500 ARC units)</td>
-                            <td>20% Bounty (2,500 ARC units)</td>
-                            <td>80% Burned (10,000 ARC units)</td>
+                            <td>50% (12,500 simulated ARC)</td>
+                            <td>20% Bounty (2,500 simulated ARC)</td>
+                            <td>80% Burned (10,000 simulated ARC)</td>
                             <td>Slot Rollback &bull; Score Reset</td>
                         </tr>
                         <tr>
                             <td>TEE Attestation Mismatch</td>
                             <td>Quote Signature Failure (SEV / CC)</td>
-                            <td>30% (7,500 ARC units)</td>
+                            <td>30% (7,500 simulated ARC)</td>
                             <td>0% (Automated Anchor Check)</td>
-                            <td>100% Burned (7,500 ARC units)</td>
+                            <td>100% Burned (7,500 simulated ARC)</td>
                             <td>Silicon Certificate Blacklisted</td>
                         </tr>
                         <tr>
                             <td>Liveness Failure (&gt;10 Slots)</td>
                             <td>Anchor Slot Proposal Timeout</td>
-                            <td>5% (1,250 ARC units)</td>
+                            <td>5% (1,250 simulated ARC)</td>
                             <td>0%</td>
                             <td>0% (Sent to Treasury)</td>
                             <td>Standby Demotion for 24 Hours</td>
@@ -1437,7 +1437,7 @@
             </div>
 
             <h3 style="font-family:var(--fh); font-size:20px; color:var(--white); text-transform:uppercase; margin:48px 0 16px 0;">
-                THE CRYPTOGRAPHIC CHALLENGER GAME &bull; 5,000 ARC units FLAT REWARD
+                THE CRYPTOGRAPHIC CHALLENGER GAME &bull; 5,000 simulated ARC FLAT REWARD
             </h3>
             <p style="font-family:var(--fd); font-size:15px; line-height:1.65; color:var(--slate); margin-bottom:24px;">
                 The network incentivizes third-party decentralized verifiers (including consumer-grade RTX 4090 operators) to monitor validator proposals. When a verifier discovers a corrupt polynomial commitment or invalid INT8 activation state, the dispute protocol executes:
@@ -1469,7 +1469,7 @@
                     <div class="ed-timeline-step-num">STEP 04 // BOUNTY</div>
                     <div class="ed-timeline-title">Instant Payout</div>
                     <div class="ed-timeline-desc">
-                        The malicious node is slashed 25% to 100%. The challenger automatically receives the 5,000 ARC units bounty in the same slot transaction.
+                        The malicious node is slashed 25% to 100%. The challenger automatically receives the 5,000 simulated ARC bounty in the same slot transaction.
                     </div>
                 </div>
             </div>
@@ -1492,7 +1492,7 @@
 
 <span class="comment">/// Canonical Solana Incinerator address for permanent token destruction</span>
 <span class="keyword">pub const</span> <span class="type">SOLANA_INCINERATOR</span>: Pubkey = pubkey!(<span class="string">"1nc1nerator11111111111111111111111111111111"</span>);
-<span class="keyword">pub const</span> <span class="type">MINIMUM_VALIDATOR_STAKE</span>: u64 = 25_000_000_000_000; <span class="comment">// 25,000 ARC units (9 decimals)</span>
+<span class="keyword">pub const</span> <span class="type">MINIMUM_VALIDATOR_STAKE</span>: u64 = 25_000_000_000_000; <span class="comment">// 25,000 simulated ARC (9 decimals)</span>
 <span class="keyword">pub const</span> <span class="type">UNBONDING_COOLDOWN_SLOTS</span>: u64 = 50_400; <span class="comment">// 7 Days @ 12.0s block sync</span>
 
 <span class="comment">/// Evaluates and credits validator node rewards for committed consensus epoch</span>
@@ -1742,7 +1742,7 @@
             const era = parseInt(eraSelect.value, 10);
             const dailyFeeVolume = parseInt(feesSlider.value, 10);
 
-            // Minimum 25,000 ARC units per node mandatory validation bond
+            // Minimum 25,000 simulated ARC per node mandatory validation bond
             const minRequiredStake = nodeCount * 25000;
             if (rawStake < minRequiredStake) {
                 rawStake = minRequiredStake;
@@ -1752,9 +1752,9 @@
 
             // Update Input Labels
             document.getElementById('sim-nodes-val').textContent = nodeCount + (nodeCount === 1 ? ' NODE' : ' NODES');
-            document.getElementById('sim-stake-val').textContent = rawStake.toLocaleString() + ' ARC units';
+            document.getElementById('sim-stake-val').textContent = rawStake.toLocaleString() + ' simulated ARC';
             document.getElementById('sim-util-val').textContent = utilizationPct + '%';
-            document.getElementById('sim-fees-val').textContent = dailyFeeVolume.toLocaleString() + ' ARC units / DAY';
+            document.getElementById('sim-fees-val').textContent = dailyFeeVolume.toLocaleString() + ' simulated ARC / DAY';
 
             // Hardware Weight Multiplier (W_i): B200 6.2x, H100 4.8x, L40S 2.1x, RTX 4090 1.0x
             let hwWeight = 4.8;
@@ -1808,19 +1808,19 @@
 
             // Render Results to UI
             document.getElementById('res-apy').textContent = apy.toFixed(1) + '%';
-            document.getElementById('res-epoch').textContent = operatorEpochReward.toFixed(4) + ' ARC units';
-            document.getElementById('res-daily').textContent = operatorDailyReward.toFixed(2) + ' ARC units';
-            document.getElementById('res-monthly').textContent = operatorMonthlyReward.toFixed(1) + ' ARC units';
-            document.getElementById('res-annual').textContent = Math.round(operatorAnnualReward).toLocaleString() + ' ARC units';
+            document.getElementById('res-epoch').textContent = operatorEpochReward.toFixed(4) + ' simulated ARC';
+            document.getElementById('res-daily').textContent = operatorDailyReward.toFixed(2) + ' simulated ARC';
+            document.getElementById('res-monthly').textContent = operatorMonthlyReward.toFixed(1) + ' simulated ARC';
+            document.getElementById('res-annual').textContent = Math.round(operatorAnnualReward).toLocaleString() + ' simulated ARC';
             document.getElementById('res-cluster-weight').textContent = clusterWeight.toFixed(1) + 'x (' + hwWeight.toFixed(1) + 'x * ' + nodeCount + ')';
             document.getElementById('res-network-share').textContent = (operatorShare * 100).toFixed(3) + '%';
-            document.getElementById('res-burn-daily').textContent = dailyIncineratorBurn.toFixed(1) + ' ARC units';
+            document.getElementById('res-burn-daily').textContent = dailyIncineratorBurn.toFixed(1) + ' simulated ARC';
 
             const statusEl = document.getElementById('res-deflation-status');
             if (netSupplyDelta < 0) {
-                statusEl.innerHTML = '<span style="color:var(--green); font-weight:700;">NET DEFLATIONARY (' + Math.abs(netSupplyDelta).toFixed(1) + ' ARC units / DAY BURNED NET)</span>';
+                statusEl.innerHTML = '<span style="color:var(--green); font-weight:700;">NET DEFLATIONARY (' + Math.abs(netSupplyDelta).toFixed(1) + ' simulated ARC / DAY BURNED NET)</span>';
             } else {
-                statusEl.innerHTML = '<span style="color:var(--laser-red); font-weight:700;">NET EMISSION (' + netSupplyDelta.toFixed(1) + ' ARC units / DAY NET INFLOW)</span>';
+                statusEl.innerHTML = '<span style="color:var(--laser-red); font-weight:700;">NET EMISSION (' + netSupplyDelta.toFixed(1) + ' simulated ARC / DAY NET INFLOW)</span>';
             }
 
             // Realtime Diagnostic Log
@@ -1830,9 +1830,9 @@
                     "[SIMULATOR DIAGNOSTIC]\\n" +
                     ">> Target Cluster: " + nodeCount + "x " + hwSpecName + "\\n" +
                     ">> Cluster Effective Power: " + operatorPower.toFixed(2) + " / Total Network: " + totalNetworkPower.toFixed(2) + "\\n" +
-                    ">> Bond Coverage: " + rawStake.toLocaleString() + " ARC units (" + (rawStake / nodeCount).toFixed(0) + " / node, min: 25,000)\\n" +
-                    ">> Daily Pool: Base=" + dailyBaseEmission.toFixed(1) + " + FeePool(75%)=" + dailyFeeNodePool.toFixed(1) + " = " + totalDailyRewardPool.toFixed(1) + " ARC units\\n" +
-                    ">> Incinerator Burn: " + dailyIncineratorBurn.toFixed(1) + " ARC units/day (Floor breakeven: 51,370 ARC units fee vol)";
+                    ">> Bond Coverage: " + rawStake.toLocaleString() + " simulated ARC (" + (rawStake / nodeCount).toFixed(0) + " / node, min: 25,000)\\n" +
+                    ">> Daily Pool: Base=" + dailyBaseEmission.toFixed(1) + " + FeePool(75%)=" + dailyFeeNodePool.toFixed(1) + " = " + totalDailyRewardPool.toFixed(1) + " simulated ARC\\n" +
+                    ">> Incinerator Burn: " + dailyIncineratorBurn.toFixed(1) + " simulated ARC/day (Floor breakeven: 51,370 simulated ARC fee vol)";
             }
         }
 
@@ -1840,5 +1840,14 @@
             calculateValidatorYield();
         });
     </script>
+<link rel="stylesheet" href="/assets/arc-wallet.css">
+<button id="arc-wallet-open" type="button">Connect wallet</button>
+<dialog id="arc-wallet" aria-labelledby="arc-wallet-title"><h2 id="arc-wallet-title">Solana wallet · ARC</h2>
+<p>ARC mint reference <a href="https://explorer.solana.com/address/B7hdpigsryz4oFq963EaWZXDBxcitNGJ3cj7ECn9parc" target="_blank" rel="noopener noreferrer">B7hdpigsryz4oFq963EaWZXDBxcitNGJ3cj7ECn9parc</a></p>
+<p>Staking, rewards and yield figures on this site are simulated.</p>
+<div data-wallets></div><p data-wallet-status role="status"></p>
+<button data-disconnect type="button" hidden>Disconnect</button>
+<form method="dialog"><button>Close</button></form></dialog>
+<script type="module" src="/assets/arc-wallet.js"></script>
 </body>
 </html>
