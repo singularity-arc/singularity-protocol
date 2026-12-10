@@ -1,6 +1,6 @@
-#checkpoint-recovery{margin:24px 0;padding:clamp(16px,3vw,38px);border:1px solid #424457;background:#11121d;color:#f2eef7;scroll-margin-top:90px}
-#checkpoint-recovery h2{font-size:clamp(1.8rem,4vw,3rem);margin:.2em 0}
-#checkpoint-recovery p{color:#c0c0d1;line-height:1.5}
+#checkpoint-recovery,#worker-reputation{margin:24px 0;padding:clamp(16px,3vw,38px);border:1px solid #424457;background:#11121d;color:#f2eef7;scroll-margin-top:90px}
+#checkpoint-recovery h2,#worker-reputation h2{font-size:clamp(1.8rem,4vw,3rem);margin:.2em 0}
+#checkpoint-recovery p,#worker-reputation p{color:#c0c0d1;line-height:1.5}
 .recovery-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin:20px 0}
 .recovery-controls label{display:block;padding:14px;border:1px solid #41435b;background:#191a29}
 .recovery-controls input{accent-color:#ab9bf9}
@@ -11,3 +11,7 @@
 .recovery-results table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
 .recovery-results th,.recovery-results td{padding:9px;border-bottom:1px solid #41435b}
 #checkpoint-recovery [data-recovery=saved]{color:#a4e9c5;font-weight:700}
+
+#worker-reputation caption{text-align:left;font-weight:700;padding:8px 0}
+#worker-reputation select{display:block;margin-top:10px;max-width:100%;color:#f2eef7;background:#222337;border:1px solid #555773;padding:6px}
+#worker-reputation details summary{cursor:pointer}

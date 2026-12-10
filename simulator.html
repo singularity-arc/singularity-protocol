@@ -878,7 +878,7 @@
       .ed-headline { font-size: 28px !important; }
     }
   </style>
-<style>.research-notice{position:relative;z-index:10;text-align:center;padding:8px 12px;background:#21191e;color:#f1cacc;font:11px/1.5 monospace}.hero__line{font-size:clamp(2rem,10vw,10rem)}</style><link rel="stylesheet" href="/assets/quorum-lab.css"><link rel="stylesheet" href="/assets/checkpoint-recovery.css"><link rel="stylesheet" href="/assets/execution-replay.css"></head>
+<style>.research-notice{position:relative;z-index:10;text-align:center;padding:8px 12px;background:#21191e;color:#f1cacc;font:11px/1.5 monospace}.hero__line{font-size:clamp(2rem,10vw,10rem)}</style><link rel="stylesheet" href="/assets/quorum-lab.css"><link rel="stylesheet" href="/assets/checkpoint-recovery.css"><link rel="stylesheet" href="/assets/execution-replay.css?v=verification-budget"></head>
 <body>
 
     <!-- TOP-EDGE SCROLL TELEMETRY PROGRESS LINE -->
@@ -969,7 +969,9 @@
                 <a class="ql-tag" href="#execution-replay">Execution Replay ↓</a>
                 <a class="ql-tag" href="#compute-dispute">Compute Dispute Arena ↓</a>
                 <a class="ql-tag" href="#compute-audit">Compute Audit Lab ↓</a>
+                <a class="ql-tag" href="#verification-budget">Verification Budget Lab ↓</a>
                 <a class="ql-tag" href="#checkpoint-recovery">Checkpoint Recovery ↓</a>
+                <a class="ql-tag" href="#worker-reputation">Worker Reputation ↓</a>
                 <button type="button" id="btn-inject-fault" class="btn-brutal btn-brutal-red" data-glitch data-glitch-text="[ INJECT BYZANTINE FAULT ]">
                     [ INJECT BYZANTINE FAULT ]
                 </button>
@@ -1099,6 +1101,31 @@
             <p class="ql-notes">Green marks a checked chunk. Red marks a verified mismatch. Gray marks an unchecked chunk. Sampling is uniform without replacement. Verification cost is modeled at $0.02 per chunk.</p>
         </section>
 
+        <section id="verification-budget" aria-labelledby="verification-budget-title">
+            <div class="ql-heading">
+                <div><h2 id="verification-budget-title">Verification Budget Lab</h2><p>Compare how three audit strategies spend the same budget on the same 100 AI jobs.</p></div>
+                <span class="ql-tag">Simulator</span>
+            </div>
+            <form class="audit-controls">
+                <label for="verification-budget-slider">Rerun budget <output for="verification-budget-slider">$0.20</output>
+                    <input id="verification-budget-slider" type="range" name="budget" min="0" max="200" step="2" value="20">
+                </label>
+                <div><button type="submit">Generate new workload</button></div>
+            </form>
+            <p role="status"></p>
+            <div class="recovery-results" tabindex="0" aria-label="Verification strategy comparison">
+                <table>
+                    <thead><tr><th scope="col">Strategy</th><th scope="col">Verification cost</th><th scope="col">Faults caught</th><th scope="col">Faults missed</th><th scope="col">Payout to faulty work</th></tr></thead>
+                    <tbody>
+                        <tr data-strategy="random"><th scope="row">Random audits</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+                        <tr data-strategy="value"><th scope="row">Highest-value jobs</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+                        <tr data-strategy="history"><th scope="row">Workers with recent failures</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="ql-notes">Each rerun costs $0.02 and catches any fault in that job. The model assigns higher fault rates to workers with more prior failures and pays faulty jobs that pass unchecked. Changing the budget preserves the workload.</p>
+        </section>
+
         <section id="checkpoint-recovery" aria-labelledby="checkpoint-recovery-title">
             <div class="ql-heading">
                 <div><h2 id="checkpoint-recovery-title">Checkpoint Recovery Lab</h2><p>Take a worker offline mid-job and compare how a replacement finishes the work.</p></div>
@@ -1129,6 +1156,38 @@
             <p data-recovery="saved"></p>
             <p data-recovery="overhead"></p>
             <p class="ql-notes">A mismatch invalidates the latest checkpoint. Each compute step costs $0.02 and takes 0.1 s. The table starts at failure. The net comparison also counts each pre-failure save at $0.04 and 0.25 s, against a run with no checkpoints. Transfer time is excluded.</p>
+        </section>
+
+        <section id="worker-reputation" aria-labelledby="worker-reputation-title">
+            <div class="ql-heading">
+                <div><h2 id="worker-reputation-title">Worker Reputation Lab</h2><p>Compare how three schedulers respond when a GPU worker starts returning bad outputs.</p></div>
+                <span class="ql-tag">Simulator</span>
+            </div>
+            <form class="recovery-controls">
+                <label>Jobs in batch <output data-reputation="jobs">18</output><input name="jobs" type="range" min="6" max="24" value="18"></label>
+                <label>Ember starts failing at job <output data-reputation="fault">7</output><input name="fault" type="range" min="2" max="25" value="7"></label>
+                <label>Routing trace <select name="policy"><option value="bid">Lowest bid</option><option value="reputation" selected>Reputation-weighted</option><option value="redundant">Redundant execution</option></select></label>
+                <label><input name="checkpoints" type="checkbox" checked> Reuse verified checkpoints for single-worker retries</label>
+            </form>
+            <div class="recovery-results" tabindex="0"><table>
+                <caption>Policy comparison</caption>
+                <thead><tr><th scope="col">Routing policy</th><th scope="col">Total cost</th><th scope="col">Jobs verified</th><th scope="col">Mean time to verified result</th><th scope="col">Jobs retried</th></tr></thead>
+                <tbody data-reputation="policies"></tbody>
+            </table></div>
+            <p data-reputation="status" role="status"></p>
+            <div class="recovery-results" tabindex="0"><table>
+                <caption>Worker records for selected policy</caption>
+                <thead><tr><th scope="col">Worker</th><th scope="col">Bid</th><th scope="col">Attempts</th><th scope="col">Verified directly</th><th scope="col">Rejected</th><th scope="col">Missed deadline</th><th scope="col">Recovered</th><th scope="col">Reputation</th></tr></thead>
+                <tbody data-reputation="workers"></tbody>
+            </table></div>
+            <details><summary>Inspect every job</summary>
+                <div class="recovery-results" tabindex="0"><table>
+                    <caption>Job-by-job routing trace</caption>
+                    <thead><tr><th scope="col">Job</th><th scope="col">Attempts in assignment order</th><th scope="col">Result</th><th scope="col">Elapsed</th><th scope="col">Cost</th><th scope="col">Ember reputation</th></tr></thead>
+                    <tbody data-reputation="trace"></tbody>
+                </table></div>
+            </details>
+            <p class="ql-notes">All policies see the same modeled job outcomes, and every attempt counts toward cost. Reputation starts at 75% and updates after each job. Reputation-based routing also discounts higher bids and slower workers. Verified outputs earn full credit and successful recoveries earn half credit. Redundant execution runs two workers in parallel and requires two verified outputs. A third worker runs when either of the first two fails.</p>
         </section>
 
         <!-- FULL-SCREEN POINCARÉ DISK SIMULATOR ARENA -->
@@ -2645,6 +2704,8 @@
 <script type="module" src="/assets/quorum-lab.mjs"></script>
 <script type="module" src="/assets/redundant-compute.mjs"></script>
 <script type="module" src="/assets/checkpoint-recovery.mjs"></script>
+<script type="module" src="/assets/worker-reputation.mjs"></script>
 <script type="module" src="/assets/compute-audit.mjs"></script>
+<script type="module" src="/assets/verification-budget.mjs"></script>
 </body>
 </html>
