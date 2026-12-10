@@ -22,6 +22,3 @@ Public commitments can reveal timing, prices and repeated activity. Keep raw pro
 
 ### 6. Validation milestones
 First reproduce deterministic inference and measure the full evidence pipeline on documented hardware. Next test worker admission, timeout refunds, repeated receipts and conflicting committee decisions on a local validator. Publish the implementation, measurements and deployment addresses before presenting the system as live. This release consists of a research website, a whitepaper and an illustrative quorum simulator.
-
-### Attribution
-The research direction draws on the MIT-licensed 33rd Tree Labs Singularity Protocol. This whitepaper is an independent design draft. Upstream source: https://github.com/0xplayboi-ian/33rd-tree-labs
